@@ -1,14 +1,16 @@
 import { Request, Response, NextFunction } from 'express';
 import { AppError } from '../middleware/errorHandler';
 import { ContactInquiry } from '../types';
+import { connectDB } from '../config/db';
+import { Inquiry } from '../models/Inquiry';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function submitContactInquiry(
+export async function submitContactInquiry(
   req: Request<unknown, unknown, Partial<ContactInquiry>>,
   res: Response,
   next: NextFunction
-): void {
+): Promise<void> {
   try {
     const { email, name, message, type = 'contact' } = req.body;
 
@@ -24,18 +26,27 @@ export function submitContactInquiry(
       throw new AppError('Message must be a valid string.', 400);
     }
 
-    // Phase 1: Validated inquiry structure ready for future email/CRM integration
-    res.status(200).json({
+    await connectDB();
+
+    const saved = await Inquiry.create({
+      email: email.trim().toLowerCase(),
+      name: name?.trim() || undefined,
+      message: message?.trim() || undefined,
+      type,
+    });
+
+    res.status(201).json({
       success: true,
       message:
         type === 'newsletter'
           ? 'Thank you for joining the BloomYou list.'
           : 'Your inquiry has been received.',
       data: {
-        email: email.trim().toLowerCase(),
-        name: name?.trim() || undefined,
-        type,
-        receivedAt: new Date().toISOString(),
+        id: saved._id,
+        email: saved.email,
+        name: saved.name,
+        type: saved.type,
+        receivedAt: saved.createdAt,
       },
     });
   } catch (error) {
