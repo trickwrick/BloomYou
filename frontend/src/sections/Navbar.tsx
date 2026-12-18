@@ -1,0 +1,101 @@
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { Menu, ShoppingBag, X } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+
+const NAV_LINKS = [
+  { label: 'Home', href: '#home' },
+  { label: 'Shop', href: '#bestsellers' },
+  { label: 'Collections', href: '#collections' },
+  { label: 'Our Story', href: '#our-story' },
+  { label: 'Contact', href: '#newsletter' },
+];
+
+export function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-50 w-full bg-soft-white/90 backdrop-blur-md border-b border-baby-blue/60">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5 lg:px-10">
+        {/* Original Client Logo */}
+        <Link href="#home" className="flex items-center gap-3 group">
+          <div className="relative h-11 w-28 overflow-hidden rounded-md bg-baby-blue shadow-xs transition-transform duration-300 group-hover:scale-[1.02]">
+            <Image
+              src="/logo/bloomyou-logo.jpg"
+              alt="BloomYou"
+              fill
+              sizes="112px"
+              className="object-cover object-center"
+              priority
+            />
+          </div>
+        </Link>
+
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
+          {NAV_LINKS.map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              className="relative text-sm tracking-wide text-soft-charcoal/85 transition-colors duration-200 hover:text-deep-teal after:absolute after:-bottom-1 after:left-0 after:h-[1px] after:w-0 after:bg-deep-teal after:transition-all after:duration-300 hover:after:w-full"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Right Actions */}
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            aria-label="Shopping bag (preview)"
+            title="Shopping bag (coming soon)"
+            className="relative flex h-10 w-10 items-center justify-center rounded-full text-deep-teal transition-colors hover:bg-light-blue"
+          >
+            <ShoppingBag className="h-5 w-5 stroke-[1.5]" />
+          </button>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            className="flex h-10 w-10 items-center justify-center rounded-full text-deep-teal transition-colors hover:bg-light-blue md:hidden"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Navigation Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.nav
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden border-t border-baby-blue/60 bg-soft-white md:hidden"
+            aria-label="Mobile navigation"
+          >
+            <div className="flex flex-col space-y-1 px-6 py-4">
+              {NAV_LINKS.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="py-2.5 text-base text-soft-charcoal transition-colors hover:text-deep-teal"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}

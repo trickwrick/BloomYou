@@ -1,0 +1,78 @@
+'use client';
+
+import Image from 'next/image';
+import { Heart } from 'lucide-react';
+import { BESTSELLERS } from '@/lib/data';
+import { Reveal } from '@/components/Reveal';
+
+export function BestsellersSection() {
+  return (
+    <section id="bestsellers" className="bg-soft-white py-20 lg:py-28">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <Reveal>
+          <div className="mb-14 text-center max-w-2xl mx-auto space-y-3">
+            <p className="text-xs tracking-[0.2em] uppercase text-muted-grey">
+              Signature Pieces · Demo Showcase
+            </p>
+            <h2 className="font-serif text-4xl font-normal text-deep-teal sm:text-5xl">
+              Our Bestsellers
+            </h2>
+            <p className="text-sm text-muted-grey">
+              Sample product presentation for Phase 1 preview.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {BESTSELLERS.map((product, index) => (
+            <Reveal key={product.id} delay={index * 0.08}>
+              <div className="group flex flex-col">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-warm-ivory">
+                  <Image
+                    src={product.image}
+                    alt={product.name}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  />
+                  {/* Visual-only Wishlist Icon */}
+                  <button
+                    type="button"
+                    aria-label={`Save ${product.name} to wishlist (preview)`}
+                    title="Wishlist (preview)"
+                    className="absolute top-3.5 right-3.5 flex h-9 w-9 items-center justify-center rounded-full bg-soft-white/85 text-deep-teal backdrop-blur-xs transition-colors hover:bg-soft-white"
+                  >
+                    <Heart className="h-4 w-4 stroke-[1.5]" />
+                  </button>
+                </div>
+
+                <div className="mt-4 flex flex-1 flex-col justify-between space-y-3">
+                  <div>
+                    <h3 className="font-serif text-xl font-normal text-deep-teal">
+                      {product.name}
+                    </h3>
+                    <p className="mt-1 text-xs text-muted-grey">
+                      {product.scentNotes}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-1">
+                    <span className="text-sm font-medium text-soft-charcoal">
+                      {product.pricePlaceholder}
+                    </span>
+                    <button
+                      type="button"
+                      className="text-xs font-medium tracking-wider uppercase text-deep-teal underline underline-offset-4 transition-opacity hover:opacity-70"
+                    >
+                      View Product
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

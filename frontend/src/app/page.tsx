@@ -1,0 +1,31 @@
+import { AnnouncementBar } from '@/sections/AnnouncementBar';
+import { Navbar } from '@/sections/Navbar';
+import { HeroSection } from '@/sections/HeroSection';
+import { FeaturedCollections } from '@/sections/FeaturedCollections';
+import { OurStorySection } from '@/sections/OurStorySection';
+import { BestsellersSection } from '@/sections/BestsellersSection';
+import { BrandHighlightsSection } from '@/sections/BrandHighlightsSection';
+import { LifestyleBannerSection } from '@/sections/LifestyleBannerSection';
+import { TestimonialsSection } from '@/sections/TestimonialsSection';
+import { NewsletterContactSection } from '@/sections/NewsletterContactSection';
+import { Footer } from '@/sections/Footer';
+
+export default function HomePage() {
+  return (
+    <div className="flex min-h-screen flex-col">
+      <AnnouncementBar />
+      <Navbar />
+      <main className="flex-1">
+        <HeroSection />
+        <FeaturedCollections />
+        <OurStorySection />
+        <BestsellersSection />
+        <BrandHighlightsSection />
+        <LifestyleBannerSection />
+        <TestimonialsSection />
+        <NewsletterContactSection />
+      </main>
+      <Footer />
+    </div>
+  );
+}

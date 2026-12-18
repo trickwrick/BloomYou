@@ -1,0 +1,29 @@
+import express from 'express';
+import cors from 'cors';
+import { env } from './config/env';
+import healthRoutes from './routes/healthRoutes';
+import contactRoutes from './routes/contactRoutes';
+import { errorHandler, notFoundHandler } from './middleware/errorHandler';
+
+const app = express();
+
+app.use(
+  cors({
+    origin: env.corsOrigin,
+    methods: ['GET', 'POST', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  })
+);
+app.use(express.json({ limit: '10kb' }));
+
+app.use('/api/health', healthRoutes);
+app.use('/api/contact', contactRoutes);
+
+app.use(notFoundHandler);
+app.use(errorHandler);
+
+app.listen(env.port, () => {
+  console.log(`BloomYou backend server running on http://localhost:${env.port} (${env.nodeEnv})`);
+});
+
+export default app;
