@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -21,7 +20,6 @@ export function CartDrawer() {
     updateQuantity,
     removeFromCart,
   } = useStore();
-  const [checkoutNotice, setCheckoutNotice] = useState(false);
 
   const subtotal = cart.reduce(
     (sum, item) => sum + parseDemoPrice(item.pricePlaceholder) * item.quantity,
@@ -202,13 +200,6 @@ export function CartDrawer() {
                     Continue Shopping
                   </button>
                 </div>
-
-                {checkoutNotice && (
-                  <p className="text-xs text-deep-teal bg-light-blue px-3.5 py-2.5 rounded-lg border border-baby-blue">
-                    Demo Checkout Preview: Payment gateway &amp; real order
-                    processing are not enabled yet.
-                  </p>
-                )}
               </div>
             )}
           </motion.aside>
