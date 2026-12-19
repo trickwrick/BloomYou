@@ -12,7 +12,7 @@ export const COLLECTIONS: CollectionItem[] = [
     description:
       'Delicate botanical blends poured into frosted glass vessels for calm, lingering warmth.',
     image: '/images/collection-scented.jpg',
-    href: '#bestsellers',
+    href: '/collections/scented-candles',
   },
   {
     id: 'decorative-candles',
@@ -20,7 +20,7 @@ export const COLLECTIONS: CollectionItem[] = [
     description:
       'Sculptural silhouettes in soft ivory and pastel blue, crafted to elevate quiet corners.',
     image: '/images/collection-decorative.jpg',
-    href: '#bestsellers',
+    href: '/collections/decorative-candles',
   },
   {
     id: 'thoughtful-gifts',
@@ -28,7 +28,7 @@ export const COLLECTIONS: CollectionItem[] = [
     description:
       'Curated keepsake boxes wrapped in silk ribbon for birthdays, housewarmings, and gentle gestures.',
     image: '/images/collection-gifts.jpg',
-    href: '#newsletter',
+    href: '/collections/gift-sets',
   },
 ];
 

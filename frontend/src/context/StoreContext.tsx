@@ -23,7 +23,12 @@ interface StoreContextValue {
   cart: CartItem[];
   cartCount: number;
   wishlist: string[];
+  isCartOpen: boolean;
+  openCart: () => void;
+  closeCart: () => void;
   addToCart: (item: CartItem) => void;
+  updateQuantity: (index: number, quantity: number) => void;
+  removeFromCart: (index: number) => void;
   toggleWishlist: (productId: string) => void;
   isWishlisted: (productId: string) => boolean;
 }
@@ -50,6 +55,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [wishlist, setWishlist] = useState<string[]>(() =>
     readStorage<string[]>(WISHLIST_STORAGE_KEY, [])
   );
+  const [isCartOpen, setIsCartOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -89,6 +95,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     });
   }
 
+  function updateQuantity(index: number, quantity: number) {
+    const safeQty = Math.max(1, Math.min(20, Math.floor(quantity || 1)));
+    setCart((prev) =>
+      prev.map((item, idx) => (idx === index ? { ...item, quantity: safeQty } : item))
+    );
+  }
+
+  function removeFromCart(index: number) {
+    setCart((prev) => prev.filter((_, idx) => idx !== index));
+  }
+
   function toggleWishlist(productId: string) {
     setWishlist((prev) =>
       prev.includes(productId)
@@ -109,7 +126,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         cart,
         cartCount,
         wishlist,
+        isCartOpen,
+        openCart: () => setIsCartOpen(true),
+        closeCart: () => setIsCartOpen(false),
         addToCart,
+        updateQuantity,
+        removeFromCart,
         toggleWishlist,
         isWishlisted,
       }}

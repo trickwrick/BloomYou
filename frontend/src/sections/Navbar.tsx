@@ -8,16 +8,16 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useStore } from '@/context/StoreContext';
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'Shop', href: '#bestsellers' },
-  { label: 'Collections', href: '#collections' },
-  { label: 'Our Story', href: '#our-story' },
-  { label: 'Contact', href: '#newsletter' },
+  { label: 'Home', href: '/' },
+  { label: 'Shop', href: '/shop' },
+  { label: 'Collections', href: '/#collections' },
+  { label: 'Our Story', href: '/#our-story' },
+  { label: 'Contact', href: '/#newsletter' },
 ];
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { cartCount } = useStore();
+  const { cartCount, openCart } = useStore();
 
   return (
     <header className="sticky top-0 z-50 w-full bg-soft-white/90 backdrop-blur-md border-b border-baby-blue/60">
@@ -53,8 +53,9 @@ export function Navbar() {
         <div className="flex items-center gap-4">
           <button
             type="button"
+            onClick={openCart}
             aria-label={`Shopping bag (${cartCount} items)`}
-            title={`Shopping bag (${cartCount} items — Phase 1 preview)`}
+            title={`Shopping bag (${cartCount} items)`}
             className="relative flex h-10 w-10 items-center justify-center rounded-full text-deep-teal transition-colors hover:bg-light-blue"
           >
             <ShoppingBag className="h-5 w-5 stroke-[1.5]" />
