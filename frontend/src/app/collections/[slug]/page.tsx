@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { BESTSELLERS } from '@/lib/data';
@@ -41,7 +42,7 @@ export function generateStaticParams() {
   return Object.keys(COLLECTION_MAP).map((slug) => ({ slug }));
 }
 
-export default async function CollectionPage({
+async function CollectionContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -58,45 +59,58 @@ export default async function CollectionPage({
   );
 
   return (
+    <>
+      <section className="bg-warm-ivory/60 py-12 lg:py-16">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:px-10">
+          <div className="lg:col-span-6 space-y-4">
+            <p className="text-xs tracking-[0.2em] uppercase text-muted-grey">
+              Collection · Demo Showcase
+            </p>
+            <h1 className="font-serif text-4xl font-normal text-deep-teal sm:text-5xl">
+              {meta.title}
+            </h1>
+            <p className="max-w-md text-sm leading-relaxed text-soft-charcoal/80">
+              {meta.description}
+            </p>
+          </div>
+          <div className="lg:col-span-6">
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-baby-blue/30">
+              <Image
+                src={meta.bannerImage}
+                alt={meta.title}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover object-center"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:py-16">
+        <ShopCatalogClient
+          products={collectionProducts}
+          showCategoryFilter={false}
+        />
+      </section>
+    </>
+  );
+}
+
+export default function CollectionPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
     <div className="flex min-h-screen flex-col bg-soft-white">
       <AnnouncementBar />
       <Navbar />
       <main className="flex-1">
-        {/* Collection Banner */}
-        <section className="bg-warm-ivory/60 py-12 lg:py-16">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:px-10">
-            <div className="lg:col-span-6 space-y-4">
-              <p className="text-xs tracking-[0.2em] uppercase text-muted-grey">
-                Collection · Demo Showcase
-              </p>
-              <h1 className="font-serif text-4xl font-normal text-deep-teal sm:text-5xl">
-                {meta.title}
-              </h1>
-              <p className="max-w-md text-sm leading-relaxed text-soft-charcoal/80">
-                {meta.description}
-              </p>
-            </div>
-            <div className="lg:col-span-6">
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-baby-blue/30">
-                <Image
-                  src={meta.bannerImage}
-                  alt={meta.title}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:py-16">
-          <ShopCatalogClient
-            products={collectionProducts}
-            showCategoryFilter={false}
-          />
-        </section>
+        <Suspense fallback={<div className="py-24 text-center text-sm text-muted-grey">Loading collection...</div>}>
+          <CollectionContent params={params} />
+        </Suspense>
       </main>
       <Footer />
     </div>

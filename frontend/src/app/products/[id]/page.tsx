@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { BESTSELLERS } from '@/lib/data';
 import { AnnouncementBar } from '@/sections/AnnouncementBar';
@@ -11,7 +12,7 @@ export function generateStaticParams() {
   }));
 }
 
-export default async function ProductDetailPage({
+async function ProductContent({
   params,
 }: {
   params: Promise<{ id: string }>;
@@ -23,12 +24,22 @@ export default async function ProductDetailPage({
     notFound();
   }
 
+  return <ProductDetailClient product={product} />;
+}
+
+export default function ProductDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   return (
     <div className="flex min-h-screen flex-col bg-soft-white">
       <AnnouncementBar />
       <Navbar />
       <main className="flex-1">
-        <ProductDetailClient product={product} />
+        <Suspense fallback={<div className="py-24 text-center text-sm text-muted-grey">Loading product...</div>}>
+          <ProductContent params={params} />
+        </Suspense>
       </main>
       <Footer />
     </div>
