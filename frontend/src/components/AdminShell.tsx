@@ -9,6 +9,7 @@ import {
   LogOut,
   Menu,
   Package,
+  ShoppingCart,
   X,
 } from 'lucide-react';
 import {
@@ -20,6 +21,7 @@ import {
 const NAV_ITEMS = [
   { label: 'Dashboard', href: '/admin', icon: LayoutDashboard },
   { label: 'Products', href: '/admin/products', icon: Package },
+  { label: 'Orders', href: '/admin/orders', icon: ShoppingCart },
   { label: 'Categories', href: '/admin/categories', icon: FolderTree },
 ];
 

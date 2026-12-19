@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Menu, ShoppingBag, X } from 'lucide-react';
+import { Menu, ShoppingBag, User, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useStore } from '@/context/StoreContext';
 
@@ -50,7 +50,16 @@ export function Navbar() {
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
+          <Link
+            href="/orders"
+            aria-label="My Orders"
+            title="My Orders / Sign In"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-deep-teal transition-colors hover:bg-light-blue"
+          >
+            <User className="h-5 w-5 stroke-[1.5]" />
+          </Link>
+
           <button
             type="button"
             onClick={openCart}

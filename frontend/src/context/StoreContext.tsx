@@ -29,6 +29,7 @@ interface StoreContextValue {
   addToCart: (item: CartItem) => void;
   updateQuantity: (index: number, quantity: number) => void;
   removeFromCart: (index: number) => void;
+  clearCart: () => void;
   toggleWishlist: (productId: string) => void;
   isWishlisted: (productId: string) => boolean;
 }
@@ -106,6 +107,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setCart((prev) => prev.filter((_, idx) => idx !== index));
   }
 
+  function clearCart() {
+    setCart([]);
+  }
+
   function toggleWishlist(productId: string) {
     setWishlist((prev) =>
       prev.includes(productId)
@@ -132,6 +137,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         addToCart,
         updateQuantity,
         removeFromCart,
+        clearCart,
         toggleWishlist,
         isWishlisted,
       }}

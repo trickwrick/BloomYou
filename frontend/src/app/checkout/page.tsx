@@ -3,29 +3,120 @@
 import { FormEvent, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, ShieldCheck } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { ArrowLeft, CheckCircle2, ShieldCheck, Smartphone } from 'lucide-react';
 import { AnnouncementBar } from '@/sections/AnnouncementBar';
 import { Navbar } from '@/sections/Navbar';
 import { Footer } from '@/sections/Footer';
 import { useStore } from '@/context/StoreContext';
+import {
+  createOrderApi,
+  getCustomerToken,
+  getCustomerUser,
+  sendOtpApi,
+  setCustomerSession,
+  verifyOtpApi,
+} from '@/lib/customerApi';
 
 function parseDemoPrice(priceStr: string): number {
   const match = priceStr.match(/[\d.]+/);
   return match ? parseFloat(match[0]) : 0;
 }
 
-export default function DemoCheckoutPage() {
-  const { cart } = useStore();
-  const [submitted, setSubmitted] = useState(false);
+export default function CheckoutPage() {
+  const router = useRouter();
+  const { cart, clearCart } = useStore();
+
+  const [customerPhone, setCustomerPhone] = useState<string | null>(
+    () => getCustomerUser()?.phone || null
+  );
+  const [phoneInput, setPhoneInput] = useState('');
+  const [otpInput, setOtpInput] = useState('');
+  const [otpSent, setOtpSent] = useState(false);
+  const [otpLoading, setOtpLoading] = useState(false);
+  const [otpMessage, setOtpMessage] = useState('');
+
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [address, setAddress] = useState('');
+  const [city, setCity] = useState('');
+  const [postalCode, setPostalCode] = useState('');
+  const [placing, setPlacing] = useState(false);
+  const [error, setError] = useState('');
 
   const subtotal = cart.reduce(
     (sum, item) => sum + parseDemoPrice(item.pricePlaceholder) * item.quantity,
     0
   );
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSendOtp() {
+    setOtpLoading(true);
+    setError('');
+    setOtpMessage('');
+    try {
+      const res = await sendOtpApi(phoneInput);
+      setOtpSent(true);
+      setOtpMessage(res.message);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to send OTP.');
+    } finally {
+      setOtpLoading(false);
+    }
+  }
+
+  async function handleVerifyOtp() {
+    setOtpLoading(true);
+    setError('');
+    try {
+      const res = await verifyOtpApi(phoneInput, otpInput, fullName);
+      setCustomerSession(res.data.token, res.data.user);
+      setCustomerPhone(res.data.user.phone);
+      setOtpMessage('');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Invalid OTP.');
+    } finally {
+      setOtpLoading(false);
+    }
+  }
+
+  async function handlePlaceOrder(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSubmitted(true);
+    if (!getCustomerToken()) {
+      setError('Please verify your mobile number with OTP before placing the order.');
+      return;
+    }
+
+    setPlacing(true);
+    setError('');
+
+    try {
+      await createOrderApi({
+        shippingAddress: {
+          fullName: fullName.trim(),
+          email: email.trim() || undefined,
+          address: address.trim(),
+          city: city.trim(),
+          postalCode: postalCode.trim(),
+        },
+        items: cart.map((item) => ({
+          productId: item.productId,
+          name: item.name,
+          image: item.image,
+          price: parseDemoPrice(item.pricePlaceholder),
+          size: item.size,
+          giftPackaging: item.giftPackaging,
+          giftNote: item.giftNote,
+          quantity: item.quantity,
+        })),
+      });
+
+      clearCart();
+      router.replace('/orders');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to place order.');
+    } finally {
+      setPlacing(false);
+    }
   }
 
   return (
@@ -44,24 +135,17 @@ export default function DemoCheckoutPage() {
 
         <div className="mb-10 space-y-2">
           <p className="text-xs tracking-[0.2em] uppercase text-muted-grey">
-            Demo Checkout Preview
+            BloomYou Checkout
           </p>
           <h1 className="font-serif text-4xl font-normal text-deep-teal sm:text-5xl">
             Checkout
           </h1>
-          <p className="text-sm text-muted-grey">
-            This is a Phase 2 UI preview. No real payment or order processing is
-            enabled.
-          </p>
         </div>
 
         {cart.length === 0 ? (
           <div className="rounded-2xl border border-baby-blue bg-warm-ivory/50 p-12 text-center space-y-4">
             <p className="font-serif text-2xl text-deep-teal">
               Your bag is empty
-            </p>
-            <p className="text-sm text-muted-grey">
-              Add a candle to your bag before previewing checkout.
             </p>
             <Link
               href="/shop"
@@ -72,94 +156,172 @@ export default function DemoCheckoutPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            {/* Left: Demo Shipping Form */}
-            <form
-              onSubmit={handleSubmit}
-              className="lg:col-span-7 space-y-6 rounded-2xl border border-baby-blue/70 bg-soft-white p-6 sm:p-8"
-            >
-              <h2 className="font-serif text-2xl text-deep-teal">
-                Shipping Details (Preview)
-              </h2>
+            {/* Left: Mobile OTP + Shipping */}
+            <div className="lg:col-span-7 space-y-6">
+              {/* Step 1: Mobile OTP */}
+              <div className="rounded-2xl border border-baby-blue/70 bg-soft-white p-6 space-y-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="font-serif text-2xl text-deep-teal flex items-center gap-2">
+                    <Smartphone className="h-5 w-5" />
+                    1. Mobile Verification
+                  </h2>
+                  {customerPhone && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-baby-blue px-3 py-1 text-xs font-medium text-deep-teal">
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      Verified (+91 {customerPhone})
+                    </span>
+                  )}
+                </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="block text-xs font-medium uppercase tracking-wider text-deep-teal mb-1.5">
-                    Full Name
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Elena Vance"
-                    className="w-full rounded-lg border border-deep-teal/20 px-4 py-2.5 text-sm focus:border-deep-teal focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium uppercase tracking-wider text-deep-teal mb-1.5">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="elena@example.com"
-                    className="w-full rounded-lg border border-deep-teal/20 px-4 py-2.5 text-sm focus:border-deep-teal focus:outline-none"
-                  />
-                </div>
+                {!customerPhone && (
+                  <div className="space-y-3">
+                    <div className="flex gap-2">
+                      <input
+                        type="tel"
+                        value={phoneInput}
+                        onChange={(e) => setPhoneInput(e.target.value)}
+                        placeholder="Enter 10-digit mobile number"
+                        className="flex-1 rounded-xl border border-deep-teal/20 px-4 py-2.5 text-sm focus:border-deep-teal focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        disabled={otpLoading}
+                        onClick={handleSendOtp}
+                        className="rounded-full bg-deep-teal px-5 py-2.5 text-xs font-medium text-soft-white hover:bg-deep-teal/90 disabled:opacity-60"
+                      >
+                        {otpSent ? 'Resend' : 'Send OTP'}
+                      </button>
+                    </div>
+
+                    {otpMessage && (
+                      <p className="text-xs text-deep-teal bg-light-blue px-3 py-2 rounded-lg">
+                        {otpMessage}
+                      </p>
+                    )}
+
+                    {otpSent && (
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          maxLength={6}
+                          value={otpInput}
+                          onChange={(e) => setOtpInput(e.target.value)}
+                          placeholder="Enter OTP (123456)"
+                          className="flex-1 rounded-xl border border-deep-teal/20 px-4 py-2.5 text-sm tracking-widest focus:border-deep-teal focus:outline-none"
+                        />
+                        <button
+                          type="button"
+                          disabled={otpLoading}
+                          onClick={handleVerifyOtp}
+                          className="rounded-full border border-deep-teal bg-baby-blue px-5 py-2.5 text-xs font-medium text-deep-teal hover:bg-baby-blue/80 disabled:opacity-60"
+                        >
+                          Verify OTP
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
 
-              <div>
-                <label className="block text-xs font-medium uppercase tracking-wider text-deep-teal mb-1.5">
-                  Address
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="123 Pastel Lane"
-                  className="w-full rounded-lg border border-deep-teal/20 px-4 py-2.5 text-sm focus:border-deep-teal focus:outline-none"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="block text-xs font-medium uppercase tracking-wider text-deep-teal mb-1.5">
-                    City
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Jaipur"
-                    className="w-full rounded-lg border border-deep-teal/20 px-4 py-2.5 text-sm focus:border-deep-teal focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium uppercase tracking-wider text-deep-teal mb-1.5">
-                    Postal Code
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="302001"
-                    className="w-full rounded-lg border border-deep-teal/20 px-4 py-2.5 text-sm focus:border-deep-teal focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                className="w-full rounded-full bg-deep-teal px-6 py-3.5 text-sm font-medium tracking-wide text-soft-white transition-all hover:bg-deep-teal/90"
+              {/* Step 2: Shipping & COD */}
+              <form
+                onSubmit={handlePlaceOrder}
+                className="space-y-5 rounded-2xl border border-baby-blue/70 bg-soft-white p-6 sm:p-8"
               >
-                Preview Order Summary
-              </button>
+                <h2 className="font-serif text-2xl text-deep-teal">
+                  2. Shipping &amp; Payment
+                </h2>
 
-              {submitted && (
-                <div
-                  className="rounded-xl border border-baby-blue bg-light-blue p-4 text-xs text-deep-teal"
-                  role="status"
-                >
-                  Demo Checkout Preview: Form validated. No real order has been
-                  placed and no payment was charged.
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="block text-xs font-medium uppercase tracking-wider text-deep-teal mb-1.5">
+                      Full Name
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      placeholder="Elena Vance"
+                      className="w-full rounded-lg border border-deep-teal/20 px-4 py-2.5 text-sm focus:border-deep-teal focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium uppercase tracking-wider text-deep-teal mb-1.5">
+                      Email (Optional)
+                    </label>
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="elena@example.com"
+                      className="w-full rounded-lg border border-deep-teal/20 px-4 py-2.5 text-sm focus:border-deep-teal focus:outline-none"
+                    />
+                  </div>
                 </div>
-              )}
-            </form>
+
+                <div>
+                  <label className="block text-xs font-medium uppercase tracking-wider text-deep-teal mb-1.5">
+                    Address
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={address}
+                    onChange={(e) => setAddress(e.target.value)}
+                    placeholder="123 Pastel Lane"
+                    className="w-full rounded-lg border border-deep-teal/20 px-4 py-2.5 text-sm focus:border-deep-teal focus:outline-none"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="block text-xs font-medium uppercase tracking-wider text-deep-teal mb-1.5">
+                      City
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={city}
+                      onChange={(e) => setCity(e.target.value)}
+                      placeholder="Jaipur"
+                      className="w-full rounded-lg border border-deep-teal/20 px-4 py-2.5 text-sm focus:border-deep-teal focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium uppercase tracking-wider text-deep-teal mb-1.5">
+                      Postal Code
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={postalCode}
+                      onChange={(e) => setPostalCode(e.target.value)}
+                      placeholder="302001"
+                      className="w-full rounded-lg border border-deep-teal/20 px-4 py-2.5 text-sm focus:border-deep-teal focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-baby-blue bg-light-blue/50 p-4 text-xs text-deep-teal">
+                  Payment Method: <strong>Cash on Delivery (COD)</strong>
+                </div>
+
+                {error && (
+                  <p className="rounded-xl bg-red-50 p-3.5 text-xs text-red-700" role="alert">
+                    {error}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={placing}
+                  className="w-full rounded-full bg-deep-teal px-6 py-3.5 text-sm font-medium tracking-wide text-soft-white transition-all hover:bg-deep-teal/90 disabled:opacity-60"
+                >
+                  {placing ? 'Placing Order...' : 'Place Order (COD)'}
+                </button>
+              </form>
+            </div>
 
             {/* Right: Order Summary */}
             <aside className="lg:col-span-5 space-y-6 rounded-2xl border border-baby-blue/70 bg-warm-ivory/50 p-6 sm:p-8 h-fit">
@@ -197,17 +359,17 @@ export default function DemoCheckoutPage() {
               <div className="border-t border-baby-blue/70 pt-4 space-y-2 text-sm">
                 <div className="flex justify-between text-soft-charcoal/80">
                   <span>Shipping</span>
-                  <span>Calculated in Phase 3</span>
+                  <span>Complimentary</span>
                 </div>
                 <div className="flex justify-between font-serif text-xl text-deep-teal pt-2">
-                  <span>Subtotal (Demo)</span>
+                  <span>Total</span>
                   <span>${subtotal.toFixed(2)}</span>
                 </div>
               </div>
 
               <div className="flex items-center gap-2 text-xs text-muted-grey pt-2">
                 <ShieldCheck className="h-4 w-4 text-deep-teal shrink-0" />
-                <span>Demo Checkout — Payment gateway not connected yet.</span>
+                <span>Verified Mobile OTP Checkout</span>
               </div>
             </aside>
           </div>
