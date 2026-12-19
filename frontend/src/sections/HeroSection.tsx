@@ -40,13 +40,13 @@ export function HeroSection() {
       id="home"
       className="relative overflow-hidden bg-gradient-to-b from-light-blue via-baby-blue/35 to-soft-white"
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-5 py-10 md:py-20 lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-24">
-        {/* Left Editorial Content */}
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-4 py-5 md:py-20 lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-24">
+        {/* Left Editorial Content (Second on mobile, First on desktop) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-6 space-y-7"
+          className="order-2 lg:order-1 lg:col-span-6 space-y-4 sm:space-y-7"
         >
           <p className="inline-block rounded-full bg-soft-white/80 px-4 py-1.5 text-xs tracking-[0.2em] uppercase text-deep-teal border border-baby-blue">
             Candles &amp; Home Fragrance
@@ -79,8 +79,8 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        {/* Right 3D Zoom Editorial Candle Slider */}
-        <div className="lg:col-span-6" style={{ perspective: 1200 }}>
+        {/* Right 3D Zoom Editorial Candle Slider (First on mobile, Second on desktop) */}
+        <div className="order-1 lg:order-2 lg:col-span-6" style={{ perspective: 1200 }}>
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-warm-ivory shadow-lg">
             <AnimatePresence mode="wait">
               <motion.div
