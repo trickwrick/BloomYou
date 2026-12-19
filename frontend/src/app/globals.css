@@ -29,3 +29,12 @@ body {
   background-color: #DCECF5;
   color: #263F48;
 }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
