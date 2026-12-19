@@ -10,7 +10,7 @@ export function LifestyleBannerSection() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl bg-warm-ivory">
-            <div className="relative aspect-[16/9] min-h-[380px] w-full">
+            <div className="relative aspect-[4/3] sm:aspect-[16/9] min-h-[280px] sm:min-h-[380px] w-full">
               <Image
                 src="/images/lifestyle-banner.jpg"
                 alt="Sunlit minimalist living room with BloomYou candles"
@@ -21,9 +21,9 @@ export function LifestyleBannerSection() {
               <div className="absolute inset-0 bg-gradient-to-t from-deep-teal/65 via-deep-teal/20 to-transparent" />
             </div>
 
-            <div className="absolute inset-x-0 bottom-0 p-8 sm:p-12 lg:p-16">
+            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-12 lg:p-16">
               <div className="max-w-xl space-y-4">
-                <h2 className="font-serif text-3xl font-normal text-soft-white sm:text-5xl">
+                <h2 className="font-serif text-2xl font-normal text-soft-white sm:text-5xl">
                   Make Space for Beautiful Moments.
                 </h2>
                 <Link

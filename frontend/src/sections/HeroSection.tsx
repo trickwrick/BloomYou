@@ -40,7 +40,7 @@ export function HeroSection() {
       id="home"
       className="relative overflow-hidden bg-gradient-to-b from-light-blue via-baby-blue/35 to-soft-white"
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-6 py-14 md:py-20 lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-24">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-5 py-10 md:py-20 lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-24">
         {/* Left Editorial Content */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -52,7 +52,7 @@ export function HeroSection() {
             Candles &amp; Home Fragrance
           </p>
 
-          <h1 className="font-serif text-5xl font-normal leading-[1.06] tracking-tight text-deep-teal sm:text-6xl lg:text-7xl">
+          <h1 className="font-serif text-4xl font-normal leading-[1.08] tracking-tight text-deep-teal sm:text-6xl lg:text-7xl">
             Light Up Your Little Moments.
           </h1>
 

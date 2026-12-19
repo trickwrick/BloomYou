@@ -21,10 +21,10 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-soft-white/90 backdrop-blur-md border-b border-baby-blue/60">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5 lg:px-10">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 sm:py-3.5 lg:px-10">
         {/* Original Client Logo */}
-        <Link href="#home" className="flex items-center gap-3 group">
-          <div className="relative h-11 w-28 overflow-hidden rounded-md bg-baby-blue shadow-xs transition-transform duration-300 group-hover:scale-[1.02]">
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="relative h-10 w-24 sm:h-11 sm:w-28 overflow-hidden rounded-md bg-baby-blue shadow-xs transition-transform duration-300 group-hover:scale-[1.02]">
             <Image
               src="/logo/bloomyou-logo.jpg"
               alt="BloomYou"
@@ -50,12 +50,12 @@ export function Navbar() {
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
           <Link
             href="/wishlist"
             aria-label={`Wishlist (${wishlist.length} items)`}
             title={`Wishlist (${wishlist.length} items)`}
-            className="relative flex h-10 w-10 items-center justify-center rounded-full text-deep-teal transition-colors hover:bg-light-blue"
+            className="relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full text-deep-teal transition-colors hover:bg-light-blue"
           >
             <Heart className="h-5 w-5 stroke-[1.5]" />
             {wishlist.length > 0 && (
@@ -69,7 +69,7 @@ export function Navbar() {
             href="/account"
             aria-label="My Account"
             title="My Account"
-            className="flex h-10 w-10 items-center justify-center rounded-full text-deep-teal transition-colors hover:bg-light-blue"
+            className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full text-deep-teal transition-colors hover:bg-light-blue"
           >
             <User className="h-5 w-5 stroke-[1.5]" />
           </Link>
@@ -79,7 +79,7 @@ export function Navbar() {
             onClick={openCart}
             aria-label={`Shopping bag (${cartCount} items)`}
             title={`Shopping bag (${cartCount} items)`}
-            className="relative flex h-10 w-10 items-center justify-center rounded-full text-deep-teal transition-colors hover:bg-light-blue"
+            className="relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full text-deep-teal transition-colors hover:bg-light-blue"
           >
             <ShoppingBag className="h-5 w-5 stroke-[1.5]" />
             {cartCount > 0 && (
