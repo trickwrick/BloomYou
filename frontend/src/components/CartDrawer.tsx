@@ -187,13 +187,13 @@ export function CartDrawer() {
                 </div>
 
                 <div className="space-y-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setCheckoutNotice(true)}
-                    className="w-full rounded-full bg-deep-teal px-6 py-3.5 text-sm font-medium tracking-wide text-soft-white transition-all hover:bg-deep-teal/90"
+                  <Link
+                    href="/checkout"
+                    onClick={closeCart}
+                    className="block w-full rounded-full bg-deep-teal px-6 py-3.5 text-center text-sm font-medium tracking-wide text-soft-white transition-all hover:bg-deep-teal/90"
                   >
                     Demo Checkout
-                  </button>
+                  </Link>
                   <button
                     type="button"
                     onClick={closeCart}

@@ -299,13 +299,13 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={() => handlePreviewAction('Buy It Now')}
-              className="w-full rounded-full border border-deep-teal bg-baby-blue/60 px-6 py-3.5 text-sm font-medium tracking-wide text-deep-teal transition-all hover:bg-baby-blue"
+            <Link
+              href="/checkout"
+              onClick={handleAddToCart}
+              className="block w-full rounded-full border border-deep-teal bg-baby-blue/60 px-6 py-3.5 text-center text-sm font-medium tracking-wide text-deep-teal transition-all hover:bg-baby-blue"
             >
               Buy It Now (Demo Preview)
-            </button>
+            </Link>
 
             {statusMessage && (
               <div
