@@ -1,4 +1,5 @@
 import { AnnouncementBar } from '@/sections/AnnouncementBar';
+import { IntroSplash } from '@/components/IntroSplash';
 import { Navbar } from '@/sections/Navbar';
 import { HeroSection } from '@/sections/HeroSection';
 import { FeaturedCollections } from '@/sections/FeaturedCollections';
@@ -13,6 +14,7 @@ import { Footer } from '@/sections/Footer';
 export default function HomePage() {
   return (
     <div className="flex min-h-screen flex-col">
+      <IntroSplash />
       <AnnouncementBar />
       <Navbar />
       <main className="flex-1">
