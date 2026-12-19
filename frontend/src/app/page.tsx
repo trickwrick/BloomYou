@@ -1,6 +1,7 @@
 import { AnnouncementBar } from '@/sections/AnnouncementBar';
 import { IntroSplash } from '@/components/IntroSplash';
 import { MobileCategoryStrip } from '@/components/MobileCategoryStrip';
+import { PincodeBar } from '@/components/PincodeBar';
 import { Navbar } from '@/sections/Navbar';
 import { HeroSection } from '@/sections/HeroSection';
 import { FeaturedCollections } from '@/sections/FeaturedCollections';
@@ -18,6 +19,7 @@ export default function HomePage() {
       <IntroSplash />
       <AnnouncementBar />
       <Navbar />
+      <PincodeBar />
       <MobileCategoryStrip />
       <main className="flex-1">
         <HeroSection />
