@@ -65,15 +65,6 @@ export function Navbar() {
             )}
           </Link>
 
-          <Link
-            href="/account"
-            aria-label="My Account"
-            title="My Account"
-            className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full text-deep-teal transition-colors hover:bg-light-blue"
-          >
-            <User className="h-5 w-5 stroke-[1.5]" />
-          </Link>
-
           <button
             type="button"
             onClick={openCart}
@@ -88,6 +79,15 @@ export function Navbar() {
               </span>
             )}
           </button>
+
+          <Link
+            href="/account"
+            aria-label="My Account"
+            title="My Account"
+            className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full text-deep-teal transition-colors hover:bg-light-blue"
+          >
+            <User className="h-5 w-5 stroke-[1.5]" />
+          </Link>
 
           {/* Mobile Menu Toggle */}
           <button
