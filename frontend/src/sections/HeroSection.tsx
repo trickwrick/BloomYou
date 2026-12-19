@@ -1,11 +1,40 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
+const HERO_SLIDES = [
+  {
+    src: '/images/hero-candles.jpg',
+    alt: 'Pastel baby blue and warm ivory candles lit on travertine stone',
+  },
+  {
+    src: '/images/collection-scented.jpg',
+    alt: 'Frosted glass jar candle on white linen in morning sunlight',
+  },
+  {
+    src: '/images/collection-decorative.jpg',
+    alt: 'Sculptural ribbed and arch-shaped decorative candles',
+  },
+  {
+    src: '/images/collection-gifts.jpg',
+    alt: 'Pastel baby blue and cream luxury candle gift box',
+  },
+];
+
 export function HeroSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section
       id="home"
@@ -50,24 +79,47 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        {/* Right Editorial Candle Photography */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-6"
-        >
+        {/* Right 3D Zoom Editorial Candle Slider */}
+        <div className="lg:col-span-6" style={{ perspective: 1200 }}>
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-warm-ivory shadow-lg">
-            <Image
-              src="/images/hero-candles.jpg"
-              alt="Pastel baby blue and warm ivory candles lit on travertine stone"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
-            />
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={HERO_SLIDES[activeIndex].src}
+                initial={{ opacity: 0, scale: 1.12, rotateY: 6 }}
+                animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+                exit={{ opacity: 0, scale: 0.96, rotateY: -6 }}
+                transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+                className="relative h-full w-full"
+              >
+                <Image
+                  src={HERO_SLIDES[activeIndex].src}
+                  alt={HERO_SLIDES[activeIndex].alt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center"
+                />
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Subtle Slider Dots */}
+            <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full bg-soft-white/75 px-3 py-1.5 backdrop-blur-xs">
+              {HERO_SLIDES.map((slide, idx) => (
+                <button
+                  key={slide.src}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-label={`Show slide ${idx + 1}`}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    idx === activeIndex
+                      ? 'w-6 bg-deep-teal'
+                      : 'w-2 bg-deep-teal/35 hover:bg-deep-teal/60'
+                  }`}
+                />
+              ))}
+            </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
