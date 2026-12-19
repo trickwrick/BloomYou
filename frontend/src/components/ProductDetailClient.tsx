@@ -3,7 +3,9 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
+  Check,
   ChevronDown,
   Gift,
   Heart,
@@ -17,6 +19,7 @@ import {
 } from 'lucide-react';
 import { ProductItem } from '@/types';
 import { TESTIMONIALS } from '@/lib/data';
+import { useStore } from '@/context/StoreContext';
 
 interface ProductDetailClientProps {
   product: ProductItem;
@@ -33,12 +36,38 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
   const [addGiftNote, setAddGiftNote] = useState(false);
   const [giftNote, setGiftNote] = useState('');
   const [quantity, setQuantity] = useState(1);
-  const [wishlisted, setWishlisted] = useState(false);
-  const [previewMessage, setPreviewMessage] = useState('');
+  const [statusMessage, setStatusMessage] = useState<{
+    type: 'cart' | 'preview';
+    text: string;
+  } | null>(null);
   const [openAccordion, setOpenAccordion] = useState<string | null>('description');
 
+  const { addToCart, toggleWishlist, isWishlisted } = useStore();
+  const wishlisted = isWishlisted(product.id);
+
+  function handleAddToCart() {
+    const safeQty = Math.max(1, Math.min(20, quantity));
+    addToCart({
+      productId: product.id,
+      name: product.name,
+      image: product.image,
+      pricePlaceholder: product.pricePlaceholder,
+      size: selectedSize,
+      giftPackaging: selectedWrap,
+      giftNote: addGiftNote ? giftNote.trim() : undefined,
+      quantity: safeQty,
+    });
+    setStatusMessage({
+      type: 'cart',
+      text: `Added ${safeQty} × ${product.name} (${selectedSize}) to your bag.`,
+    });
+  }
+
   function handlePreviewAction(action: string) {
-    setPreviewMessage(`${action} is a Phase 1 preview. Full checkout will be enabled in Phase 2.`);
+    setStatusMessage({
+      type: 'preview',
+      text: `${action} is a Phase 1 preview only — no real order or payment is processed.`,
+    });
   }
 
   return (
@@ -61,14 +90,25 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
         {/* Left: Image Gallery */}
         <div className="lg:col-span-6 space-y-4">
           <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-warm-ivory border border-baby-blue/60">
-            <Image
-              src={selectedImage}
-              alt={product.name}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-center transition-all duration-500"
-            />
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={selectedImage}
+                initial={{ opacity: 0.4 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0.4 }}
+                transition={{ duration: 0.25 }}
+                className="relative h-full w-full"
+              >
+                <Image
+                  src={selectedImage}
+                  alt={product.name}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center"
+                />
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           {/* Thumbnails */}
@@ -239,7 +279,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
 
               <button
                 type="button"
-                onClick={() => handlePreviewAction('Add to Cart')}
+                onClick={handleAddToCart}
                 className="flex-1 rounded-full bg-deep-teal px-6 py-3.5 text-sm font-medium tracking-wide text-soft-white transition-all hover:bg-deep-teal/90"
               >
                 Add to Cart
@@ -247,7 +287,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
 
               <button
                 type="button"
-                onClick={() => setWishlisted((w) => !w)}
+                onClick={() => toggleWishlist(product.id)}
                 aria-label="Toggle wishlist"
                 className="flex h-12 w-12 items-center justify-center rounded-full border border-deep-teal/25 text-deep-teal transition-colors hover:bg-light-blue"
               >
@@ -264,13 +304,19 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
               onClick={() => handlePreviewAction('Buy It Now')}
               className="w-full rounded-full border border-deep-teal bg-baby-blue/60 px-6 py-3.5 text-sm font-medium tracking-wide text-deep-teal transition-all hover:bg-baby-blue"
             >
-              Buy It Now
+              Buy It Now (Demo Preview)
             </button>
 
-            {previewMessage && (
-              <p className="text-xs text-deep-teal bg-light-blue px-4 py-2.5 rounded-lg" role="status">
-                {previewMessage}
-              </p>
+            {statusMessage && (
+              <div
+                className="flex items-center gap-2 text-xs text-deep-teal bg-light-blue px-4 py-2.5 rounded-lg border border-baby-blue"
+                role="status"
+              >
+                {statusMessage.type === 'cart' && (
+                  <Check className="h-4 w-4 shrink-0 text-deep-teal" />
+                )}
+                <span>{statusMessage.text}</span>
+              </div>
             )}
           </div>
 

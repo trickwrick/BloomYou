@@ -5,8 +5,10 @@ import Link from 'next/link';
 import { Heart } from 'lucide-react';
 import { BESTSELLERS } from '@/lib/data';
 import { Reveal } from '@/components/Reveal';
+import { useStore } from '@/context/StoreContext';
 
 export function BestsellersSection() {
+  const { toggleWishlist, isWishlisted } = useStore();
   return (
     <section id="bestsellers" className="bg-soft-white py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
@@ -38,14 +40,19 @@ export function BestsellersSection() {
                       className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                     />
                   </Link>
-                  {/* Visual-only Wishlist Icon */}
+                  {/* Wishlist Icon */}
                   <button
                     type="button"
-                    aria-label={`Save ${product.name} to wishlist (preview)`}
-                    title="Wishlist (preview)"
+                    onClick={() => toggleWishlist(product.id)}
+                    aria-label={`Save ${product.name} to wishlist`}
+                    title="Toggle wishlist"
                     className="absolute top-3.5 right-3.5 flex h-9 w-9 items-center justify-center rounded-full bg-soft-white/85 text-deep-teal backdrop-blur-xs transition-colors hover:bg-soft-white"
                   >
-                    <Heart className="h-4 w-4 stroke-[1.5]" />
+                    <Heart
+                      className={`h-4 w-4 stroke-[1.5] ${
+                        isWishlisted(product.id) ? 'fill-deep-teal' : ''
+                      }`}
+                    />
                   </button>
                 </div>
 
