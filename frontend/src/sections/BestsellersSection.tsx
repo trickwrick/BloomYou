@@ -1,14 +1,39 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Heart } from 'lucide-react';
+import { fetchFeaturedProducts } from '@/lib/api';
 import { BESTSELLERS } from '@/lib/data';
+import { ProductItem } from '@/types';
 import { Reveal } from '@/components/Reveal';
 import { useStore } from '@/context/StoreContext';
 
 export function BestsellersSection() {
   const { toggleWishlist, isWishlisted } = useStore();
+  const [products, setProducts] = useState<ProductItem[]>(BESTSELLERS);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    fetchFeaturedProducts()
+      .then((data) => {
+        if (active && data.length > 0) {
+          setProducts(data.slice(0, 4));
+        }
+      })
+      .catch(() => {
+        // Keep initial demo showcase if backend is unreachable
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <section id="bestsellers" className="bg-soft-white py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
@@ -21,13 +46,15 @@ export function BestsellersSection() {
               Our Bestsellers
             </h2>
             <p className="text-sm text-muted-grey">
-              Sample product presentation for Phase 1 preview.
+              {loading
+                ? 'Loading collection...'
+                : 'Sample product presentation connected to BloomYou catalog.'}
             </p>
           </div>
         </Reveal>
 
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {BESTSELLERS.map((product, index) => (
+          {products.map((product, index) => (
             <Reveal key={product.id} delay={index * 0.08}>
               <div className="group flex flex-col">
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-warm-ivory">
@@ -40,7 +67,6 @@ export function BestsellersSection() {
                       className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                     />
                   </Link>
-                  {/* Wishlist Icon */}
                   <button
                     type="button"
                     onClick={() => toggleWishlist(product.id)}

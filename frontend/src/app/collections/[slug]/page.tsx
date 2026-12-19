@@ -92,6 +92,7 @@ async function CollectionContent({
         <ShopCatalogClient
           products={collectionProducts}
           showCategoryFilter={false}
+          initialCategory={meta.categoryName}
         />
       </section>
     </>

@@ -1,14 +1,15 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Heart, Search } from 'lucide-react';
 import { ProductItem } from '@/types';
+import { fetchProducts } from '@/lib/api';
 import { useStore } from '@/context/StoreContext';
 
 interface ShopCatalogClientProps {
-  products: ProductItem[];
+  products?: ProductItem[];
   showCategoryFilter?: boolean;
   initialCategory?: string;
 }
@@ -26,14 +27,46 @@ function parseDemoPrice(priceStr: string): number {
 }
 
 export function ShopCatalogClient({
-  products,
+  products: initialProducts = [],
   showCategoryFilter = true,
   initialCategory = 'All',
 }: ShopCatalogClientProps) {
+  const [products, setProducts] = useState<ProductItem[]>(initialProducts);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc'>('featured');
   const [searchQuery, setSearchQuery] = useState('');
   const { toggleWishlist, isWishlisted } = useStore();
+
+  useEffect(() => {
+    let active = true;
+
+    fetchProducts({
+      category: selectedCategory,
+      sort: sortBy,
+    })
+      .then((data) => {
+        if (active) {
+          setProducts(data);
+          setError('');
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setError(
+            err instanceof Error ? err.message : 'Unable to load products.'
+          );
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [selectedCategory, sortBy]);
 
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -129,7 +162,24 @@ export function ShopCatalogClient({
       </div>
 
       {/* Product Grid */}
-      {filteredProducts.length === 0 ? (
+      {loading ? (
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {[...Array(4)].map((_, i) => (
+            <div key={i} className="animate-pulse space-y-3">
+              <div className="aspect-[4/5] w-full rounded-2xl bg-baby-blue/35" />
+              <div className="h-5 w-2/3 rounded bg-baby-blue/35" />
+              <div className="h-3 w-1/2 rounded bg-baby-blue/25" />
+            </div>
+          ))}
+        </div>
+      ) : error ? (
+        <div className="rounded-2xl border border-baby-blue bg-light-blue/50 py-14 px-6 text-center space-y-2">
+          <p className="font-serif text-2xl text-deep-teal">
+            Unable to load catalog
+          </p>
+          <p className="text-sm text-muted-grey">{error}</p>
+        </div>
+      ) : filteredProducts.length === 0 ? (
         <div className="py-16 text-center space-y-3">
           <p className="font-serif text-2xl text-deep-teal">No candles found</p>
           <p className="text-sm text-muted-grey">
