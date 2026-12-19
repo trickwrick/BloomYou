@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Menu, ShoppingBag, User, X } from 'lucide-react';
+import { Heart, Menu, ShoppingBag, User, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useStore } from '@/context/StoreContext';
 
@@ -17,7 +17,7 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { cartCount, openCart } = useStore();
+  const { cartCount, wishlist, openCart } = useStore();
 
   return (
     <header className="sticky top-0 z-50 w-full bg-soft-white/90 backdrop-blur-md border-b border-baby-blue/60">
@@ -51,6 +51,20 @@ export function Navbar() {
 
         {/* Right Actions */}
         <div className="flex items-center gap-2">
+          <Link
+            href="/wishlist"
+            aria-label={`Wishlist (${wishlist.length} items)`}
+            title={`Wishlist (${wishlist.length} items)`}
+            className="relative flex h-10 w-10 items-center justify-center rounded-full text-deep-teal transition-colors hover:bg-light-blue"
+          >
+            <Heart className="h-5 w-5 stroke-[1.5]" />
+            {wishlist.length > 0 && (
+              <span className="absolute -top-0.5 -right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-deep-teal px-1 text-[10px] font-medium text-soft-white">
+                {wishlist.length}
+              </span>
+            )}
+          </Link>
+
           <Link
             href="/orders"
             aria-label="My Orders"
