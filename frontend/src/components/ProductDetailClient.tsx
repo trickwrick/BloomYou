@@ -1,0 +1,385 @@
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import {
+  ChevronDown,
+  Gift,
+  Heart,
+  Minus,
+  Plus,
+  Share2,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Truck,
+} from 'lucide-react';
+import { ProductItem } from '@/types';
+import { TESTIMONIALS } from '@/lib/data';
+
+interface ProductDetailClientProps {
+  product: ProductItem;
+}
+
+const SIZE_OPTIONS = ['Standard (200g)', 'Large (340g)'];
+const WRAP_OPTIONS = ['Classic Ivory Box', 'Pastel Blue Ribbon (+$5 Demo)'];
+
+export function ProductDetailClient({ product }: ProductDetailClientProps) {
+  const images = product.gallery && product.gallery.length > 0 ? product.gallery : [product.image];
+  const [selectedImage, setSelectedImage] = useState(images[0]);
+  const [selectedSize, setSelectedSize] = useState(SIZE_OPTIONS[0]);
+  const [selectedWrap, setSelectedWrap] = useState(WRAP_OPTIONS[0]);
+  const [addGiftNote, setAddGiftNote] = useState(false);
+  const [giftNote, setGiftNote] = useState('');
+  const [quantity, setQuantity] = useState(1);
+  const [wishlisted, setWishlisted] = useState(false);
+  const [previewMessage, setPreviewMessage] = useState('');
+  const [openAccordion, setOpenAccordion] = useState<string | null>('description');
+
+  function handlePreviewAction(action: string) {
+    setPreviewMessage(`${action} is a Phase 1 preview. Full checkout will be enabled in Phase 2.`);
+  }
+
+  return (
+    <div className="mx-auto max-w-7xl px-6 py-10 lg:px-10 lg:py-16">
+      {/* Breadcrumb */}
+      <nav className="mb-8 flex items-center gap-2 text-xs text-muted-grey" aria-label="Breadcrumb">
+        <Link href="/" className="hover:text-deep-teal transition-colors">
+          Home
+        </Link>
+        <span>/</span>
+        <Link href="/#bestsellers" className="hover:text-deep-teal transition-colors">
+          Shop
+        </Link>
+        <span>/</span>
+        <span className="text-deep-teal font-medium">{product.name}</span>
+      </nav>
+
+      {/* Main 2-Column Product Layout */}
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+        {/* Left: Image Gallery */}
+        <div className="lg:col-span-6 space-y-4">
+          <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-warm-ivory border border-baby-blue/60">
+            <Image
+              src={selectedImage}
+              alt={product.name}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover object-center transition-all duration-500"
+            />
+          </div>
+
+          {/* Thumbnails */}
+          <div className="grid grid-cols-4 gap-3">
+            {images.map((img, idx) => {
+              const isActive = selectedImage === img;
+              return (
+                <button
+                  key={`${img}-${idx}`}
+                  type="button"
+                  onClick={() => setSelectedImage(img)}
+                  className={`relative aspect-square overflow-hidden rounded-xl bg-warm-ivory border-2 transition-all ${
+                    isActive
+                      ? 'border-deep-teal shadow-xs'
+                      : 'border-transparent opacity-75 hover:opacity-100'
+                  }`}
+                >
+                  <Image
+                    src={img}
+                    alt={`${product.name} view ${idx + 1}`}
+                    fill
+                    sizes="120px"
+                    className="object-cover object-center"
+                  />
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Right: Product Info & Controls */}
+        <div className="lg:col-span-6 space-y-6">
+          <div>
+            <p className="text-xs tracking-[0.2em] uppercase text-muted-grey">
+              BloomYou · Demo Product
+            </p>
+            <h1 className="mt-2 font-serif text-3xl font-normal text-deep-teal sm:text-4xl">
+              {product.name}
+            </h1>
+            <p className="mt-1.5 text-sm text-muted-grey">{product.scentNotes}</p>
+
+            {/* Rating */}
+            <div className="mt-3 flex items-center gap-2 text-xs text-soft-charcoal/80">
+              <div className="flex items-center text-deep-teal">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="h-3.5 w-3.5 fill-deep-teal stroke-deep-teal" />
+                ))}
+              </div>
+              <span>5.0 (Demo Reviews)</span>
+            </div>
+
+            {/* Price */}
+            <div className="mt-4 flex items-baseline gap-3">
+              <span className="text-2xl font-medium text-deep-teal">
+                {product.pricePlaceholder}
+              </span>
+              {product.compareAtPlaceholder && (
+                <span className="text-sm text-muted-grey line-through">
+                  {product.compareAtPlaceholder}
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* Info Highlights Box */}
+          <div className="rounded-xl border border-baby-blue bg-light-blue/50 p-4 space-y-2.5 text-xs text-soft-charcoal/85">
+            <div className="flex items-center gap-2.5">
+              <Truck className="h-4 w-4 text-deep-teal shrink-0" />
+              <span>Estimated dispatch: 3–5 business days (Demo placeholder)</span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <Sparkles className="h-4 w-4 text-deep-teal shrink-0" />
+              <span>Thoughtfully packaged in pastel keepsake wrapping</span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <Gift className="h-4 w-4 text-deep-teal shrink-0" />
+              <span>Complimentary gift card included on request</span>
+            </div>
+          </div>
+
+          {/* Variant Selectors */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label className="block text-xs font-medium tracking-wider uppercase text-deep-teal mb-1.5">
+                Size
+              </label>
+              <select
+                value={selectedSize}
+                onChange={(e) => setSelectedSize(e.target.value)}
+                className="w-full rounded-lg border border-deep-teal/20 bg-soft-white px-3.5 py-2.5 text-sm text-soft-charcoal focus:border-deep-teal focus:outline-none"
+              >
+                {SIZE_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium tracking-wider uppercase text-deep-teal mb-1.5">
+                Gift Packaging
+              </label>
+              <select
+                value={selectedWrap}
+                onChange={(e) => setSelectedWrap(e.target.value)}
+                className="w-full rounded-lg border border-deep-teal/20 bg-soft-white px-3.5 py-2.5 text-sm text-soft-charcoal focus:border-deep-teal focus:outline-none"
+              >
+                {WRAP_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* Optional Personalization */}
+          <div className="rounded-xl border border-baby-blue bg-warm-ivory/60 p-4 space-y-3">
+            <label className="flex items-center justify-between cursor-pointer">
+              <span className="flex items-center gap-2.5 text-sm font-medium text-deep-teal">
+                <input
+                  type="checkbox"
+                  checked={addGiftNote}
+                  onChange={(e) => setAddGiftNote(e.target.checked)}
+                  className="h-4 w-4 accent-deep-teal rounded"
+                />
+                Add Handwritten Gift Note (Optional)
+              </span>
+              <span className="text-xs text-muted-grey">Complimentary</span>
+            </label>
+
+            {addGiftNote && (
+              <textarea
+                rows={2}
+                value={giftNote}
+                onChange={(e) => setGiftNote(e.target.value)}
+                placeholder="Write your personal message here..."
+                className="w-full rounded-lg border border-deep-teal/20 bg-soft-white px-3.5 py-2 text-sm text-soft-charcoal placeholder:text-muted-grey focus:border-deep-teal focus:outline-none"
+              />
+            )}
+          </div>
+
+          {/* Quantity + Add to Cart + Wishlist + Buy Now */}
+          <div className="space-y-3 pt-1">
+            <div className="flex items-center gap-3">
+              <div className="flex items-center rounded-full border border-deep-teal/25 bg-soft-white">
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                  aria-label="Decrease quantity"
+                  className="px-3.5 py-3 text-deep-teal hover:bg-light-blue rounded-l-full transition-colors"
+                >
+                  <Minus className="h-4 w-4" />
+                </button>
+                <span className="w-8 text-center text-sm font-medium text-deep-teal">
+                  {quantity}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => q + 1)}
+                  aria-label="Increase quantity"
+                  className="px-3.5 py-3 text-deep-teal hover:bg-light-blue rounded-r-full transition-colors"
+                >
+                  <Plus className="h-4 w-4" />
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => handlePreviewAction('Add to Cart')}
+                className="flex-1 rounded-full bg-deep-teal px-6 py-3.5 text-sm font-medium tracking-wide text-soft-white transition-all hover:bg-deep-teal/90"
+              >
+                Add to Cart
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setWishlisted((w) => !w)}
+                aria-label="Toggle wishlist"
+                className="flex h-12 w-12 items-center justify-center rounded-full border border-deep-teal/25 text-deep-teal transition-colors hover:bg-light-blue"
+              >
+                <Heart
+                  className={`h-5 w-5 stroke-[1.5] ${
+                    wishlisted ? 'fill-deep-teal' : ''
+                  }`}
+                />
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => handlePreviewAction('Buy It Now')}
+              className="w-full rounded-full border border-deep-teal bg-baby-blue/60 px-6 py-3.5 text-sm font-medium tracking-wide text-deep-teal transition-all hover:bg-baby-blue"
+            >
+              Buy It Now
+            </button>
+
+            {previewMessage && (
+              <p className="text-xs text-deep-teal bg-light-blue px-4 py-2.5 rounded-lg" role="status">
+                {previewMessage}
+              </p>
+            )}
+          </div>
+
+          {/* SKU & Meta */}
+          <div className="border-t border-baby-blue/70 pt-4 text-xs text-muted-grey space-y-1.5">
+            <p>
+              <span className="font-medium text-soft-charcoal">SKU:</span>{' '}
+              {product.sku || 'BY-DEMO-001'}
+            </p>
+            <p>
+              <span className="font-medium text-soft-charcoal">Collection:</span>{' '}
+              {product.collection || 'Candles'}
+            </p>
+            <div className="flex items-center gap-4 pt-1">
+              <span className="inline-flex items-center gap-1.5 text-deep-teal">
+                <ShieldCheck className="h-4 w-4" />
+                Secure Checkout (Phase 2)
+              </span>
+              <button
+                type="button"
+                onClick={() => handlePreviewAction('Share')}
+                className="inline-flex items-center gap-1.5 text-deep-teal hover:underline"
+              >
+                <Share2 className="h-3.5 w-3.5" />
+                Share
+              </button>
+            </div>
+          </div>
+
+          {/* Expandable Accordions */}
+          <div className="border-t border-baby-blue/70 divide-y divide-baby-blue/70">
+            {[
+              {
+                id: 'description',
+                title: 'Description',
+                content:
+                  product.description ||
+                  'Thoughtfully crafted to bring warmth and calm to your everyday rituals.',
+              },
+              {
+                id: 'shipping',
+                title: 'Shipping & Returns',
+                content:
+                  'Orders are carefully cushioned in pastel protective packaging. Placeholder shipping & return terms will be finalized by the client.',
+              },
+              {
+                id: 'care',
+                title: 'Candle Care Guide',
+                content:
+                  'Trim the wick to 5mm before each lighting and allow the wax pool to reach the edges on the first burn for an even glow.',
+              },
+            ].map((item) => {
+              const isOpen = openAccordion === item.id;
+              return (
+                <div key={item.id} className="py-3.5">
+                  <button
+                    type="button"
+                    onClick={() => setOpenAccordion(isOpen ? null : item.id)}
+                    className="flex w-full items-center justify-between text-left text-sm font-medium text-deep-teal"
+                  >
+                    <span>{item.title}</span>
+                    <ChevronDown
+                      className={`h-4 w-4 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <p className="mt-2.5 text-sm leading-relaxed text-soft-charcoal/80">
+                      {item.content}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Customer Reviews Section */}
+      <section className="mt-20 border-t border-baby-blue/70 pt-14">
+        <div className="mb-10 text-center space-y-2">
+          <p className="text-xs tracking-[0.2em] uppercase text-muted-grey">
+            Customer Reviews · Demo
+          </p>
+          <h2 className="font-serif text-3xl font-normal text-deep-teal sm:text-4xl">
+            What People Love
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {TESTIMONIALS.map((review) => (
+            <div
+              key={review.id}
+              className="rounded-2xl border border-baby-blue/60 bg-warm-ivory/50 p-6 space-y-3"
+            >
+              <div className="flex items-center gap-1 text-deep-teal">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="h-3.5 w-3.5 fill-deep-teal stroke-deep-teal" />
+                ))}
+              </div>
+              <p className="font-serif text-lg text-deep-teal">&ldquo;{review.quote}&rdquo;</p>
+              <p className="text-xs text-muted-grey">
+                {review.author} · {review.location}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { Heart } from 'lucide-react';
 import { BESTSELLERS } from '@/lib/data';
 import { Reveal } from '@/components/Reveal';
@@ -28,13 +29,15 @@ export function BestsellersSection() {
             <Reveal key={product.id} delay={index * 0.08}>
               <div className="group flex flex-col">
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-warm-ivory">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                  />
+                  <Link href={`/products/${product.id}`} className="block h-full w-full">
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </Link>
                   {/* Visual-only Wishlist Icon */}
                   <button
                     type="button"
@@ -60,12 +63,12 @@ export function BestsellersSection() {
                     <span className="text-sm font-medium text-soft-charcoal">
                       {product.pricePlaceholder}
                     </span>
-                    <button
-                      type="button"
+                    <Link
+                      href={`/products/${product.id}`}
                       className="text-xs font-medium tracking-wider uppercase text-deep-teal underline underline-offset-4 transition-opacity hover:opacity-70"
                     >
                       View Product
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </div>

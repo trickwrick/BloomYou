@@ -11,7 +11,12 @@ export interface ProductItem {
   name: string;
   scentNotes: string;
   pricePlaceholder: string;
+  compareAtPlaceholder?: string;
   image: string;
+  gallery?: string[];
+  sku?: string;
+  collection?: string;
+  description?: string;
   isDemo: boolean;
 }
 

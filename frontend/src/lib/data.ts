@@ -39,7 +39,17 @@ export const BESTSELLERS: ProductItem[] = [
     name: 'Cloud & White Linen',
     scentNotes: 'Demo · Cotton blossom, bergamot, soft musk',
     pricePlaceholder: '$38.00 (Demo)',
+    compareAtPlaceholder: '$46.00',
     image: '/images/product-1.jpg',
+    gallery: [
+      '/images/product-1.jpg',
+      '/images/collection-scented.jpg',
+      '/images/hero-candles.jpg',
+    ],
+    sku: 'BY-CL-001 (Demo)',
+    collection: 'Scented Candles',
+    description:
+      'Hand-poured into a frosted baby-blue glass vessel, Cloud & White Linen brings the calm of sun-dried sheets and soft morning air into your space.',
     isDemo: true,
   },
   {
@@ -47,7 +57,17 @@ export const BESTSELLERS: ProductItem[] = [
     name: 'Warm Ivory Nectar',
     scentNotes: 'Demo · Chamomile, oat milk, sandalwood',
     pricePlaceholder: '$42.00 (Demo)',
+    compareAtPlaceholder: '$50.00',
     image: '/images/product-2.jpg',
+    gallery: [
+      '/images/product-2.jpg',
+      '/images/our-story.jpg',
+      '/images/hero-candles.jpg',
+    ],
+    sku: 'BY-IN-002 (Demo)',
+    collection: 'Scented Candles',
+    description:
+      'Housed in a matte warm-ivory ceramic vessel, this comforting blend of chamomile and creamy sandalwood is made for slow evenings.',
     isDemo: true,
   },
   {
@@ -55,7 +75,17 @@ export const BESTSELLERS: ProductItem[] = [
     name: 'Sculpted Arch Pillar',
     scentNotes: 'Demo · Unscented decorative wax',
     pricePlaceholder: '$34.00 (Demo)',
+    compareAtPlaceholder: '$40.00',
     image: '/images/product-3.jpg',
+    gallery: [
+      '/images/product-3.jpg',
+      '/images/collection-decorative.jpg',
+      '/images/our-story.jpg',
+    ],
+    sku: 'BY-AP-003 (Demo)',
+    collection: 'Decorative Candles',
+    description:
+      'A minimalist sculptural arch candle crafted in soft pastel cream to elevate shelves, trays, and bedside tables.',
     isDemo: true,
   },
   {
@@ -63,7 +93,17 @@ export const BESTSELLERS: ProductItem[] = [
     name: 'Morning Dew Duo',
     scentNotes: 'Demo · Diffuser & votive set',
     pricePlaceholder: '$56.00 (Demo)',
+    compareAtPlaceholder: '$68.00',
     image: '/images/product-4.jpg',
+    gallery: [
+      '/images/product-4.jpg',
+      '/images/collection-gifts.jpg',
+      '/images/lifestyle-banner.jpg',
+    ],
+    sku: 'BY-MD-004 (Demo)',
+    collection: 'Thoughtful Gifts',
+    description:
+      'A paired frosted-glass reed diffuser and matching votive candle, thoughtfully curated for effortless gifting.',
     isDemo: true,
   },
 ];
