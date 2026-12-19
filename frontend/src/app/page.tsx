@@ -2,6 +2,7 @@ import { AnnouncementBar } from '@/sections/AnnouncementBar';
 import { IntroSplash } from '@/components/IntroSplash';
 import { MobileCategoryStrip } from '@/components/MobileCategoryStrip';
 import { PincodeBar } from '@/components/PincodeBar';
+import { LoginPopup } from '@/components/LoginPopup';
 import { Navbar } from '@/sections/Navbar';
 import { HeroSection } from '@/sections/HeroSection';
 import { FeaturedCollections } from '@/sections/FeaturedCollections';
@@ -17,6 +18,7 @@ export default function HomePage() {
   return (
     <div className="flex min-h-screen flex-col">
       <IntroSplash />
+      <LoginPopup />
       <AnnouncementBar />
       <Navbar />
       <PincodeBar />
