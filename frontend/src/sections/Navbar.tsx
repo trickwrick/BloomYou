@@ -66,9 +66,9 @@ export function Navbar() {
           </Link>
 
           <Link
-            href="/orders"
-            aria-label="My Orders"
-            title="My Orders / Sign In"
+            href="/account"
+            aria-label="My Account"
+            title="My Account"
             className="flex h-10 w-10 items-center justify-center rounded-full text-deep-teal transition-colors hover:bg-light-blue"
           >
             <User className="h-5 w-5 stroke-[1.5]" />
