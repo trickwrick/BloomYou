@@ -87,6 +87,7 @@ export interface AdminStats {
   inactiveProducts: number;
   lowStockProducts: number;
   totalCategories: number;
+  categoryBreakdown?: Array<{ name: string; count: number }>;
   recentProducts: AdminProduct[];
 }
 

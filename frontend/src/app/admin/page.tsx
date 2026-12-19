@@ -65,6 +65,110 @@ export default function AdminDashboardPage() {
               ))}
             </div>
 
+            {/* Analytics Charts */}
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              {/* Category Distribution Bar Chart */}
+              <div className="rounded-2xl border border-baby-blue bg-soft-white p-6 space-y-4">
+                <h2 className="font-serif text-2xl text-deep-teal">
+                  Products by Category
+                </h2>
+                {stats.categoryBreakdown && stats.categoryBreakdown.length > 0 ? (
+                  <div className="space-y-3.5">
+                    {stats.categoryBreakdown.map((cat) => {
+                      const pct =
+                        stats.totalProducts > 0
+                          ? Math.round((cat.count / stats.totalProducts) * 100)
+                          : 0;
+                      return (
+                        <div key={cat.name} className="space-y-1.5">
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="font-medium text-deep-teal">
+                              {cat.name}
+                            </span>
+                            <span className="text-muted-grey">
+                              {cat.count} ({pct}%)
+                            </span>
+                          </div>
+                          <div className="h-2.5 w-full overflow-hidden rounded-full bg-light-blue">
+                            <div
+                              className="h-full rounded-full bg-deep-teal transition-all duration-500"
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <p className="text-sm text-muted-grey">No category data yet.</p>
+                )}
+              </div>
+
+              {/* Catalog Health & Stock */}
+              <div className="rounded-2xl border border-baby-blue bg-soft-white p-6 space-y-5">
+                <h2 className="font-serif text-2xl text-deep-teal">
+                  Catalog Health
+                </h2>
+                <div className="space-y-4">
+                  <div className="space-y-1.5">
+                    <div className="flex justify-between text-xs">
+                      <span className="font-medium text-deep-teal">
+                        Active Listings
+                      </span>
+                      <span className="text-muted-grey">
+                        {stats.activeProducts} / {stats.totalProducts}
+                      </span>
+                    </div>
+                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-light-blue">
+                      <div
+                        className="h-full rounded-full bg-deep-teal transition-all duration-500"
+                        style={{
+                          width: `${
+                            stats.totalProducts > 0
+                              ? Math.round(
+                                  (stats.activeProducts / stats.totalProducts) * 100
+                                )
+                              : 0
+                          }%`,
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <div className="flex justify-between text-xs">
+                      <span className="font-medium text-deep-teal">
+                        Healthy Stock (&gt;5 units)
+                      </span>
+                      <span className="text-muted-grey">
+                        {Math.max(0, stats.totalProducts - stats.lowStockProducts)} /{' '}
+                        {stats.totalProducts}
+                      </span>
+                    </div>
+                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-light-blue">
+                      <div
+                        className="h-full rounded-full bg-baby-blue border border-deep-teal/20 transition-all duration-500"
+                        style={{
+                          width: `${
+                            stats.totalProducts > 0
+                              ? Math.round(
+                                  (Math.max(
+                                    0,
+                                    stats.totalProducts - stats.lowStockProducts
+                                  ) /
+                                    stats.totalProducts) *
+                                    100
+                                )
+                              : 0
+                          }%`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <div className="rounded-2xl border border-baby-blue bg-soft-white p-6">
               <div className="mb-4 flex items-center justify-between">
                 <h2 className="font-serif text-2xl text-deep-teal">

@@ -92,6 +92,7 @@ export async function getAdminStats(
       lowStockProducts,
       distinctProductCategories,
       savedCategoriesCount,
+      categoryBreakdown,
       recentProducts,
     ] = await Promise.all([
       Product.countDocuments({}),
@@ -100,6 +101,11 @@ export async function getAdminStats(
       Product.countDocuments({ stock: { $lte: 5 } }),
       Product.distinct('category'),
       Category.countDocuments({}),
+      Product.aggregate([
+        { $group: { _id: '$category', count: { $sum: 1 } } },
+        { $project: { _id: 0, name: '$_id', count: 1 } },
+        { $sort: { count: -1 } },
+      ]),
       Product.find({})
         .sort({ updatedAt: -1 })
         .limit(5)
@@ -115,6 +121,7 @@ export async function getAdminStats(
         inactiveProducts,
         lowStockProducts,
         totalCategories: Math.max(savedCategoriesCount, distinctProductCategories.length),
+        categoryBreakdown,
         recentProducts,
       },
     });
