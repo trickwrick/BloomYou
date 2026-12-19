@@ -15,16 +15,22 @@ export function notFoundHandler(req: Request, _res: Response, next: NextFunction
 }
 
 export function errorHandler(
-  err: Error | AppError,
+  err: Error | AppError | { name?: string; code?: number; message?: string },
   _req: Request,
   res: Response,
   _next: NextFunction
 ): void {
-  const statusCode = err instanceof AppError ? err.statusCode : 500;
-  const message =
-    statusCode === 500 && process.env.NODE_ENV === 'production'
-      ? 'Internal server error'
-      : err.message || 'Something went wrong';
+  let statusCode = err instanceof AppError ? err.statusCode : 500;
+  let message = err.message || 'Something went wrong';
+
+  if (err && typeof err === 'object' && 'name' in err && err.name === 'ValidationError') {
+    statusCode = 400;
+  } else if (err && typeof err === 'object' && 'code' in err && err.code === 11000) {
+    statusCode = 409;
+    message = 'Duplicate value for a unique field (slug or sku).';
+  } else if (statusCode === 500 && process.env.NODE_ENV === 'production') {
+    message = 'Internal server error';
+  }
 
   res.status(statusCode).json({
     success: false,

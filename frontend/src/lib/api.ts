@@ -13,6 +13,8 @@ interface BackendProduct {
   compareAtPrice?: number;
   images: string[];
   category: string;
+  availableSizes?: string[];
+  stock?: number;
   sku: string;
 }
 
@@ -30,6 +32,8 @@ function mapBackendProduct(item: BackendProduct): ProductItem {
     sku: `${item.sku} (Demo)`,
     collection: item.category,
     description: item.description,
+    availableSizes: item.availableSizes,
+    stock: item.stock,
     isDemo: true,
   };
 }

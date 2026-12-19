@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { BESTSELLERS } from '@/lib/data';
+import { fetchProductByIdOrSlug } from '@/lib/api';
 import { AnnouncementBar } from '@/sections/AnnouncementBar';
 import { Navbar } from '@/sections/Navbar';
 import { Footer } from '@/sections/Footer';
@@ -18,7 +19,13 @@ async function ProductContent({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const product = BESTSELLERS.find((item) => item.id === id);
+  let product = null;
+
+  try {
+    product = await fetchProductByIdOrSlug(id);
+  } catch {
+    product = BESTSELLERS.find((item) => item.id === id) || null;
+  }
 
   if (!product) {
     notFound();

@@ -29,9 +29,18 @@ const SIZE_OPTIONS = ['Standard (200g)', 'Large (340g)'];
 const WRAP_OPTIONS = ['Classic Ivory Box', 'Pastel Blue Ribbon (+$5 Demo)'];
 
 export function ProductDetailClient({ product }: ProductDetailClientProps) {
+  const sizeOptions =
+    product.availableSizes && product.availableSizes.length > 0
+      ? product.availableSizes
+      : SIZE_OPTIONS;
+  const maxStock =
+    typeof product.stock === 'number' && product.stock > 0
+      ? Math.min(20, product.stock)
+      : 20;
+
   const images = product.gallery && product.gallery.length > 0 ? product.gallery : [product.image];
   const [selectedImage, setSelectedImage] = useState(images[0]);
-  const [selectedSize, setSelectedSize] = useState(SIZE_OPTIONS[0]);
+  const [selectedSize, setSelectedSize] = useState(sizeOptions[0]);
   const [selectedWrap, setSelectedWrap] = useState(WRAP_OPTIONS[0]);
   const [addGiftNote, setAddGiftNote] = useState(false);
   const [giftNote, setGiftNote] = useState('');
@@ -200,7 +209,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                 onChange={(e) => setSelectedSize(e.target.value)}
                 className="w-full rounded-lg border border-deep-teal/20 bg-soft-white px-3.5 py-2.5 text-sm text-soft-charcoal focus:border-deep-teal focus:outline-none"
               >
-                {SIZE_OPTIONS.map((opt) => (
+                {sizeOptions.map((opt) => (
                   <option key={opt} value={opt}>
                     {opt}
                   </option>
@@ -269,7 +278,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                 </span>
                 <button
                   type="button"
-                  onClick={() => setQuantity((q) => q + 1)}
+                  onClick={() => setQuantity((q) => Math.min(maxStock, q + 1))}
                   aria-label="Increase quantity"
                   className="px-3.5 py-3 text-deep-teal hover:bg-light-blue rounded-r-full transition-colors"
                 >

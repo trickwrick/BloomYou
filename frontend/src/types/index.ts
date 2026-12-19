@@ -17,6 +17,8 @@ export interface ProductItem {
   sku?: string;
   collection?: string;
   description?: string;
+  availableSizes?: string[];
+  stock?: number;
   isDemo: boolean;
 }
 
