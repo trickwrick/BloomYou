@@ -104,7 +104,7 @@ export function Footer() {
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-baby-blue/60 pt-8 text-xs text-muted-grey sm:flex-row">
           <p>&copy; 2026 BloomYou. All rights reserved.</p>
           <p>
-            Powered by{' '}
+            Developed by{' '}
             <a
               href="https://www.trickwrick.com/"
               target="_blank"
