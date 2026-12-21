@@ -95,9 +95,9 @@ export function Footer() {
                 rel="noreferrer"
                 aria-label="Instagram"
                 title="Instagram"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-baby-blue bg-light-blue/60 text-deep-teal transition-colors hover:bg-baby-blue"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white shadow-xs transition-transform hover:scale-105"
               >
-                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                   <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
@@ -110,9 +110,9 @@ export function Footer() {
                 rel="noreferrer"
                 aria-label="WhatsApp"
                 title="WhatsApp"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-baby-blue bg-light-blue/60 text-deep-teal transition-colors hover:bg-baby-blue"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xs transition-transform hover:scale-105"
               >
-                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
                 </svg>
               </a>
@@ -121,9 +121,9 @@ export function Footer() {
                 href="mailto:hello@bloomyou.example"
                 aria-label="Email"
                 title="Email"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-baby-blue bg-light-blue/60 text-deep-teal transition-colors hover:bg-baby-blue"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#EA4335] text-white shadow-xs transition-transform hover:scale-105"
               >
-                <Mail className="h-4 w-4 stroke-[1.75]" />
+                <Mail className="h-4 w-4 stroke-[2]" />
               </a>
             </div>
           </div>
