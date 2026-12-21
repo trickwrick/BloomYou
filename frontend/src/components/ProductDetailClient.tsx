@@ -18,7 +18,7 @@ import {
   Truck,
 } from 'lucide-react';
 import { ProductItem } from '@/types';
-import { TESTIMONIALS } from '@/lib/data';
+import { BESTSELLERS, TESTIMONIALS } from '@/lib/data';
 import { useStore } from '@/context/StoreContext';
 
 interface ProductDetailClientProps {
@@ -404,6 +404,48 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
           </div>
         </div>
       </div>
+
+      {/* Similar Items Section */}
+      <section className="mt-20 border-t border-baby-blue/70 pt-14">
+        <div className="mb-10 text-center space-y-2">
+          <p className="text-xs tracking-[0.2em] uppercase text-muted-grey">
+            You May Also Like
+          </p>
+          <h2 className="font-serif text-3xl font-normal text-deep-teal sm:text-4xl">
+            Similar Items
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
+          {BESTSELLERS.filter((item) => item.id !== product.id)
+            .slice(0, 3)
+            .map((item) => (
+              <Link
+                key={item.id}
+                href={`/products/${item.id}`}
+                className="group flex flex-col"
+              >
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-warm-ivory">
+                  <Image
+                    src={item.image}
+                    alt={item.name}
+                    fill
+                    sizes="(max-width: 640px) 50vw, 33vw"
+                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <div className="mt-3 space-y-1">
+                  <h3 className="font-serif text-lg sm:text-xl text-deep-teal">
+                    {item.name}
+                  </h3>
+                  <p className="text-xs sm:text-sm font-medium text-soft-charcoal">
+                    {item.pricePlaceholder}
+                  </p>
+                </div>
+              </Link>
+            ))}
+        </div>
+      </section>
 
       {/* Customer Reviews Section */}
       <section className="mt-20 border-t border-baby-blue/70 pt-14">
