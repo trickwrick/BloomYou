@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { AdminShell } from '@/components/AdminShell';
 import { AdminProductForm } from '@/components/AdminProductForm';
@@ -9,7 +9,7 @@ import { AdminProduct, getAdminToken } from '@/lib/adminApi';
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
 
-export default function EditAdminProductPage() {
+function EditProductInner() {
   const params = useParams<{ id: string }>();
   const [product, setProduct] = useState<AdminProduct | null>(null);
   const [loading, setLoading] = useState(true);
@@ -29,17 +29,25 @@ export default function EditAdminProductPage() {
       .finally(() => setLoading(false));
   }, [params.id]);
 
+  if (loading) {
+    return <p className="text-sm text-muted-grey">Loading product...</p>;
+  }
+  if (error || !product) {
+    return (
+      <p className="rounded-xl bg-red-50 p-4 text-sm text-red-700">
+        {error || 'Product not found.'}
+      </p>
+    );
+  }
+  return <AdminProductForm initialProduct={product} />;
+}
+
+export default function EditAdminProductPage() {
   return (
     <AdminShell>
-      {loading ? (
-        <p className="text-sm text-muted-grey">Loading product...</p>
-      ) : error || !product ? (
-        <p className="rounded-xl bg-red-50 p-4 text-sm text-red-700">
-          {error || 'Product not found.'}
-        </p>
-      ) : (
-        <AdminProductForm initialProduct={product} />
-      )}
+      <Suspense fallback={<p className="text-sm text-muted-grey">Loading...</p>}>
+        <EditProductInner />
+      </Suspense>
     </AdminShell>
   );
 }
