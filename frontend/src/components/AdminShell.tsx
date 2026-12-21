@@ -105,7 +105,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <button
           type="button"
           onClick={handleLogout}
-          className="flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium text-deep-teal hover:bg-light-blue transition-colors"
+          className="flex items-center justify-center gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-medium text-red-700 transition-colors hover:bg-red-100"
         >
           <LogOut className="h-4 w-4" />
           Logout
