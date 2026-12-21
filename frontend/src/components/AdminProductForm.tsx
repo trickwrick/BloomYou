@@ -1,20 +1,11 @@
 'use client';
 
-import { ChangeEvent, FormEvent, useRef, useState } from 'react';
+import { ChangeEvent, FormEvent, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import {
-  ArrowLeft,
-  Bold,
-  Eraser,
-  Italic,
-  Link2,
-  List,
-  ListOrdered,
-  Underline,
-  Upload,
-} from 'lucide-react';
+import { ArrowLeft, Upload } from 'lucide-react';
+import { RichTextEditor } from '@/components/RichTextEditor';
 import {
   AdminProduct,
   createAdminProduct,
@@ -66,17 +57,6 @@ export function AdminProductForm({ initialProduct }: AdminProductFormProps) {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [formError, setFormError] = useState('');
-  const editorRef = useRef<HTMLDivElement>(null);
-
-  function execFormat(command: string, value?: string) {
-    document.execCommand(command, false, value);
-    if (editorRef.current) {
-      setForm((prev) => ({
-        ...prev,
-        description: editorRef.current?.innerHTML || '',
-      }));
-    }
-  }
 
   const imageList = form.images
     .split(',')
@@ -272,92 +252,15 @@ export function AdminProductForm({ initialProduct }: AdminProductFormProps) {
             </div>
           </div>
 
-          {/* Card 2: Description with Rich Text Toolbar */}
+          {/* Card 2: Description with CKEditor */}
           <div className="rounded-2xl border border-baby-blue bg-soft-white p-6 space-y-3">
             <h2 className="font-serif text-xl text-deep-teal border-b border-baby-blue/60 pb-2.5">
               Description *
             </h2>
-            <div className="overflow-hidden rounded-xl border border-deep-teal/20">
-              {/* Editor Toolbar */}
-              <div className="flex flex-wrap items-center gap-1 border-b border-baby-blue bg-light-blue/50 px-3 py-2">
-                <button
-                  type="button"
-                  onClick={() => execFormat('bold')}
-                  title="Bold"
-                  className="rounded p-1.5 text-deep-teal hover:bg-baby-blue"
-                >
-                  <Bold className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => execFormat('italic')}
-                  title="Italic"
-                  className="rounded p-1.5 text-deep-teal hover:bg-baby-blue"
-                >
-                  <Italic className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => execFormat('underline')}
-                  title="Underline"
-                  className="rounded p-1.5 text-deep-teal hover:bg-baby-blue"
-                >
-                  <Underline className="h-4 w-4" />
-                </button>
-                <span className="mx-1 h-4 w-px bg-baby-blue" />
-                <button
-                  type="button"
-                  onClick={() => execFormat('insertUnorderedList')}
-                  title="Bullet List"
-                  className="rounded p-1.5 text-deep-teal hover:bg-baby-blue"
-                >
-                  <List className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => execFormat('insertOrderedList')}
-                  title="Numbered List"
-                  className="rounded p-1.5 text-deep-teal hover:bg-baby-blue"
-                >
-                  <ListOrdered className="h-4 w-4" />
-                </button>
-                <span className="mx-1 h-4 w-px bg-baby-blue" />
-                <button
-                  type="button"
-                  onClick={() => {
-                    const url = window.prompt('Enter URL:');
-                    if (url) execFormat('createLink', url);
-                  }}
-                  title="Insert Link"
-                  className="rounded p-1.5 text-deep-teal hover:bg-baby-blue"
-                >
-                  <Link2 className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => execFormat('removeFormat')}
-                  title="Clear Formatting"
-                  className="rounded p-1.5 text-deep-teal hover:bg-baby-blue"
-                >
-                  <Eraser className="h-4 w-4" />
-                </button>
-              </div>
-
-              {/* Editable Area */}
-              <div
-                ref={editorRef}
-                contentEditable
-                suppressContentEditableWarning
-                onInput={(e) =>
-                  setForm({
-                    ...form,
-                    description: e.currentTarget.innerHTML,
-                  })
-                }
-                dangerouslySetInnerHTML={{ __html: form.description }}
-                className="min-h-40 px-4 py-3 text-sm text-soft-charcoal focus:outline-none"
-              />
-            </div>
+            <RichTextEditor
+              value={form.description}
+              onChange={(html) => setForm((prev) => ({ ...prev, description: html }))}
+            />
           </div>
 
           {/* Card 3: Other Candle Details */}
