@@ -21,19 +21,19 @@ function HighlightIcon({ name }: { name: BrandHighlight['iconName'] }) {
 
 export function BrandHighlightsSection() {
   return (
-    <section className="bg-light-blue/65 py-16 lg:py-24 border-y border-baby-blue/60">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <section className="bg-light-blue/65 py-8 sm:py-16 lg:py-24 border-y border-baby-blue/60">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-4 gap-2 sm:gap-6 lg:gap-10">
           {BRAND_HIGHLIGHTS.map((item, index) => (
             <Reveal key={item.id} delay={index * 0.08}>
-              <div className="flex flex-col items-center text-center space-y-3 px-2">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-soft-white shadow-xs border border-baby-blue">
+              <div className="flex flex-col items-center text-center space-y-1.5 sm:space-y-3 px-0.5 sm:px-2">
+                <div className="flex h-10 w-10 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-soft-white shadow-xs border border-baby-blue">
                   <HighlightIcon name={item.iconName} />
                 </div>
-                <h3 className="font-serif text-2xl font-normal text-deep-teal">
+                <h3 className="font-serif text-xs sm:text-xl lg:text-2xl font-normal text-deep-teal leading-tight">
                   {item.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-soft-charcoal/75 max-w-xs">
+                <p className="hidden sm:block text-sm leading-relaxed text-soft-charcoal/75 max-w-xs">
                   {item.subtitle}
                 </p>
               </div>
