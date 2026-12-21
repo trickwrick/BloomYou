@@ -34,9 +34,19 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
       ? product.availableSizes
       : SIZE_OPTIONS;
   const maxStock =
-    typeof product.stock === 'number' && product.stock > 0
-      ? Math.min(20, product.stock)
+    typeof product.stock === 'number'
+      ? Math.min(20, Math.max(0, product.stock))
       : 20;
+  const inStock = product.stock === undefined ? true : product.stock > 0;
+
+  const numPrice = parseFloat(product.pricePlaceholder.replace(/[^\d.]/g, '')) || 0;
+  const numCompare = product.compareAtPlaceholder
+    ? parseFloat(product.compareAtPlaceholder.replace(/[^\d.]/g, '')) || 0
+    : 0;
+  const discountPct =
+    numCompare > numPrice && numPrice > 0
+      ? Math.round(((numCompare - numPrice) / numCompare) * 100)
+      : 0;
 
   const images = product.gallery && product.gallery.length > 0 ? product.gallery : [product.image];
   const [selectedImage, setSelectedImage] = useState(images[0]);
@@ -169,17 +179,34 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
               <span>5.0 (Customer Reviews)</span>
             </div>
 
-            {/* Price */}
-            <div className="mt-4 flex items-baseline gap-3">
-              <span className="text-2xl font-medium text-deep-teal">
+            {/* Price & Discount */}
+            <div className="mt-4 flex flex-wrap items-baseline gap-3">
+              <span className="text-2xl font-semibold text-deep-teal">
                 {product.pricePlaceholder}
               </span>
               {product.compareAtPlaceholder && (
-                <span className="text-sm text-muted-grey line-through">
+                <span className="text-base text-muted-grey line-through">
                   {product.compareAtPlaceholder}
                 </span>
               )}
+              {discountPct > 0 && (
+                <span className="text-sm font-medium text-emerald-700">
+                  {discountPct}% Off
+                </span>
+              )}
             </div>
+
+            {/* Availability */}
+            <p className="mt-2 text-xs text-soft-charcoal">
+              Availability:{' '}
+              <span
+                className={`font-medium ${
+                  inStock ? 'text-emerald-700' : 'text-red-600'
+                }`}
+              >
+                {inStock ? 'In Stock' : 'Out of Stock'}
+              </span>
+            </p>
           </div>
 
           {/* Info Highlights Box */}
@@ -288,10 +315,11 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
 
               <button
                 type="button"
+                disabled={!inStock}
                 onClick={handleAddToCart}
-                className="flex-1 rounded-full bg-deep-teal px-6 py-3.5 text-sm font-medium tracking-wide text-soft-white transition-all hover:bg-deep-teal/90"
+                className="flex-1 rounded-full bg-deep-teal px-6 py-3.5 text-sm font-medium tracking-wide text-soft-white transition-all hover:bg-deep-teal/90 disabled:opacity-50"
               >
-                Add to Cart
+                {inStock ? 'Add to Cart' : 'Out of Stock'}
               </button>
 
               <button

@@ -385,6 +385,29 @@ export function AdminProductForm({ initialProduct }: AdminProductFormProps) {
               Publish
             </h2>
             <div className="space-y-2.5">
+              <div>
+                <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
+                  Availability
+                </label>
+                <select
+                  value={Number(form.stock) > 0 ? 'in_stock' : 'out_of_stock'}
+                  onChange={(e) =>
+                    setForm({
+                      ...form,
+                      stock:
+                        e.target.value === 'in_stock'
+                          ? Number(form.stock) > 0
+                            ? form.stock
+                            : '10'
+                          : '0',
+                    })
+                  }
+                  className="w-full rounded-lg border border-deep-teal/20 px-3 py-2 text-xs text-deep-teal"
+                >
+                  <option value="in_stock">In Stock</option>
+                  <option value="out_of_stock">Out of Stock</option>
+                </select>
+              </div>
               <label className="flex items-center gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
