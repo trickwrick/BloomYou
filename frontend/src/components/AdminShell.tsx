@@ -1,6 +1,7 @@
 'use client';
 
 import { ReactNode, useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -64,8 +65,16 @@ export function AdminShell({ children }: { children: ReactNode }) {
       {/* Desktop Sticky Sidebar */}
       <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-baby-blue bg-soft-white p-6 md:sticky md:top-0 md:flex md:h-screen">
         <div className="space-y-8">
-          <div>
-            <p className="font-serif text-2xl text-deep-teal">BloomYou</p>
+          <div className="space-y-2">
+            <div className="relative h-11 w-28 overflow-hidden rounded-md bg-baby-blue shadow-xs">
+              <Image
+                src="/logo/bloomyou-logo.jpg"
+                alt="BloomYou"
+                fill
+                sizes="112px"
+                className="object-cover object-center"
+              />
+            </div>
             <p className="text-xs tracking-[0.18em] uppercase text-muted-grey">
               Admin Studio
             </p>
