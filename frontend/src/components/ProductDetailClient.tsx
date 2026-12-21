@@ -405,45 +405,134 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
         </div>
       </div>
 
-      {/* Similar Items Section */}
+      {/* Similar Products To Compare */}
       <section className="mt-20 border-t border-baby-blue/70 pt-14">
-        <div className="mb-10 text-center space-y-2">
+        <div className="mb-8 space-y-1">
           <p className="text-xs tracking-[0.2em] uppercase text-muted-grey">
-            You May Also Like
+            Compare Candles
           </p>
           <h2 className="font-serif text-3xl font-normal text-deep-teal sm:text-4xl">
-            Similar Items
+            Similar Products To Compare
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
-          {BESTSELLERS.filter((item) => item.id !== product.id)
-            .slice(0, 3)
-            .map((item) => (
-              <Link
-                key={item.id}
-                href={`/products/${item.id}`}
-                className="group flex flex-col"
-              >
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-warm-ivory">
-                  <Image
-                    src={item.image}
-                    alt={item.name}
-                    fill
-                    sizes="(max-width: 640px) 50vw, 33vw"
-                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <div className="mt-3 space-y-1">
-                  <h3 className="font-serif text-lg sm:text-xl text-deep-teal">
-                    {item.name}
-                  </h3>
-                  <p className="text-xs sm:text-sm font-medium text-soft-charcoal">
-                    {item.pricePlaceholder}
-                  </p>
-                </div>
-              </Link>
-            ))}
+        <div className="overflow-x-auto rounded-2xl border border-baby-blue bg-soft-white">
+          <table className="w-full min-w-[640px] text-left text-sm">
+            <thead>
+              <tr className="border-b border-baby-blue/70">
+                <th className="w-36 bg-light-blue/40 p-4 align-top font-serif text-lg font-normal text-deep-teal">
+                  Compare
+                </th>
+                {[product, ...BESTSELLERS.filter((item) => item.id !== product.id).slice(0, 3)].map(
+                  (item, idx) => (
+                    <td
+                      key={item.id}
+                      className={`p-4 align-top border-l border-baby-blue/50 ${
+                        idx === 0 ? 'bg-light-blue/25' : ''
+                      }`}
+                    >
+                      <div className="flex flex-col items-center text-center space-y-2.5">
+                        <Link
+                          href={`/products/${item.id}`}
+                          className="relative h-24 w-24 overflow-hidden rounded-xl bg-warm-ivory"
+                        >
+                          <Image
+                            src={item.image}
+                            alt={item.name}
+                            fill
+                            sizes="96px"
+                            className="object-cover"
+                          />
+                        </Link>
+                        <Link
+                          href={`/products/${item.id}`}
+                          className="font-serif text-base text-deep-teal hover:underline line-clamp-2"
+                        >
+                          {item.name}
+                        </Link>
+                        <Link
+                          href={`/products/${item.id}`}
+                          className="rounded-full bg-deep-teal px-4 py-1.5 text-xs font-medium text-soft-white hover:bg-deep-teal/90"
+                        >
+                          {idx === 0 ? 'Current Item' : 'View Product'}
+                        </Link>
+                      </div>
+                    </td>
+                  )
+                )}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-baby-blue/50 text-xs sm:text-sm">
+              <tr>
+                <th className="bg-light-blue/40 p-4 font-medium text-deep-teal">
+                  Price
+                </th>
+                {[product, ...BESTSELLERS.filter((item) => item.id !== product.id).slice(0, 3)].map(
+                  (item, idx) => (
+                    <td
+                      key={item.id}
+                      className={`p-4 text-center font-medium text-deep-teal border-l border-baby-blue/50 ${
+                        idx === 0 ? 'bg-light-blue/25' : ''
+                      }`}
+                    >
+                      {item.pricePlaceholder}
+                    </td>
+                  )
+                )}
+              </tr>
+              <tr>
+                <th className="bg-light-blue/40 p-4 font-medium text-deep-teal">
+                  Rating
+                </th>
+                {[product, ...BESTSELLERS.filter((item) => item.id !== product.id).slice(0, 3)].map(
+                  (item, idx) => (
+                    <td
+                      key={item.id}
+                      className={`p-4 text-center text-soft-charcoal border-l border-baby-blue/50 ${
+                        idx === 0 ? 'bg-light-blue/25' : ''
+                      }`}
+                    >
+                      5.0 ★
+                    </td>
+                  )
+                )}
+              </tr>
+              <tr>
+                <th className="bg-light-blue/40 p-4 font-medium text-deep-teal">
+                  Collection
+                </th>
+                {[product, ...BESTSELLERS.filter((item) => item.id !== product.id).slice(0, 3)].map(
+                  (item, idx) => (
+                    <td
+                      key={item.id}
+                      className={`p-4 text-center text-muted-grey border-l border-baby-blue/50 ${
+                        idx === 0 ? 'bg-light-blue/25' : ''
+                      }`}
+                    >
+                      {item.collection || 'Candles'}
+                    </td>
+                  )
+                )}
+              </tr>
+              <tr>
+                <th className="bg-light-blue/40 p-4 font-medium text-deep-teal">
+                  Scent Notes
+                </th>
+                {[product, ...BESTSELLERS.filter((item) => item.id !== product.id).slice(0, 3)].map(
+                  (item, idx) => (
+                    <td
+                      key={item.id}
+                      className={`p-4 text-center text-xs text-muted-grey border-l border-baby-blue/50 ${
+                        idx === 0 ? 'bg-light-blue/25' : ''
+                      }`}
+                    >
+                      {item.scentNotes}
+                    </td>
+                  )
+                )}
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
