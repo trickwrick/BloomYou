@@ -4,9 +4,9 @@ import { Mail } from 'lucide-react';
 
 export function Footer() {
   return (
-    <footer className="bg-soft-white border-t border-baby-blue/70 py-16">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+    <footer className="bg-soft-white border-t border-baby-blue/70 py-10 sm:py-16">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-10">
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-4">
             <div className="relative h-12 w-32 overflow-hidden rounded-md bg-baby-blue">
@@ -24,57 +24,60 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div className="md:col-span-2 space-y-3">
-            <h3 className="text-xs font-medium tracking-[0.18em] uppercase text-deep-teal">
-              Quick Links
-            </h3>
-            <ul className="space-y-2 text-sm text-soft-charcoal/80">
-              <li>
-                <Link href="#home" className="hover:text-deep-teal transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link href="#bestsellers" className="hover:text-deep-teal transition-colors">
-                  Shop
-                </Link>
-              </li>
-              <li>
-                <Link href="#our-story" className="hover:text-deep-teal transition-colors">
-                  Our Story
-                </Link>
-              </li>
-              <li>
-                <Link href="#newsletter" className="hover:text-deep-teal transition-colors">
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
+          {/* Quick Links & Collections (2-column on mobile) */}
+          <div className="grid grid-cols-2 gap-6 md:contents">
+            {/* Quick Links */}
+            <div className="md:col-span-2 space-y-3">
+              <h3 className="text-xs font-medium tracking-[0.18em] uppercase text-deep-teal">
+                Quick Links
+              </h3>
+              <ul className="space-y-2 text-sm text-soft-charcoal/80">
+                <li>
+                  <Link href="#home" className="hover:text-deep-teal transition-colors">
+                    Home
+                  </Link>
+                </li>
+                <li>
+                  <Link href="#bestsellers" className="hover:text-deep-teal transition-colors">
+                    Shop
+                  </Link>
+                </li>
+                <li>
+                  <Link href="#our-story" className="hover:text-deep-teal transition-colors">
+                    Our Story
+                  </Link>
+                </li>
+                <li>
+                  <Link href="#newsletter" className="hover:text-deep-teal transition-colors">
+                    Contact
+                  </Link>
+                </li>
+              </ul>
+            </div>
 
-          {/* Collections */}
-          <div className="md:col-span-2 space-y-3">
-            <h3 className="text-xs font-medium tracking-[0.18em] uppercase text-deep-teal">
-              Collections
-            </h3>
-            <ul className="space-y-2 text-sm text-soft-charcoal/80">
-              <li>
-                <Link href="#collections" className="hover:text-deep-teal transition-colors">
-                  Scented Candles
-                </Link>
-              </li>
-              <li>
-                <Link href="#collections" className="hover:text-deep-teal transition-colors">
-                  Decorative Candles
-                </Link>
-              </li>
-              <li>
-                <Link href="#collections" className="hover:text-deep-teal transition-colors">
-                  Thoughtful Gifts
-                </Link>
-              </li>
-            </ul>
+            {/* Collections */}
+            <div className="md:col-span-2 space-y-3">
+              <h3 className="text-xs font-medium tracking-[0.18em] uppercase text-deep-teal">
+                Collections
+              </h3>
+              <ul className="space-y-2 text-sm text-soft-charcoal/80">
+                <li>
+                  <Link href="#collections" className="hover:text-deep-teal transition-colors">
+                    Scented Candles
+                  </Link>
+                </li>
+                <li>
+                  <Link href="#collections" className="hover:text-deep-teal transition-colors">
+                    Decorative Candles
+                  </Link>
+                </li>
+                <li>
+                  <Link href="#collections" className="hover:text-deep-teal transition-colors">
+                    Thoughtful Gifts
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
 
           {/* Contact & Social Placeholders */}
@@ -129,7 +132,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-baby-blue/60 pt-8 text-xs text-muted-grey sm:flex-row">
+        <div className="mt-10 sm:mt-14 flex flex-col items-center justify-between gap-3 sm:gap-4 border-t border-baby-blue/60 pt-6 sm:pt-8 text-xs text-muted-grey sm:flex-row">
           <p>&copy; 2026 BloomYou. All rights reserved.</p>
           <p>
             Developed by{' '}
