@@ -61,8 +61,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen bg-light-blue/30 text-soft-charcoal">
-      {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-baby-blue bg-soft-white p-6 md:flex">
+      {/* Desktop Sticky Sidebar */}
+      <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-baby-blue bg-soft-white p-6 md:sticky md:top-0 md:flex md:h-screen">
         <div className="space-y-8">
           <div>
             <p className="font-serif text-2xl text-deep-teal">BloomYou</p>
