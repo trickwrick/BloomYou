@@ -103,7 +103,17 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-baby-blue/60 pt-8 text-xs text-muted-grey sm:flex-row">
           <p>&copy; 2026 BloomYou. All rights reserved.</p>
-          <p>Phase 1 Landing Page Preview</p>
+          <p>
+            Powered by{' '}
+            <a
+              href="https://www.trickwrick.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-deep-teal underline underline-offset-2 hover:opacity-75"
+            >
+              Trickwrick
+            </a>
+          </p>
         </div>
       </div>
     </footer>
