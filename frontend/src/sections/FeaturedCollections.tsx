@@ -8,15 +8,15 @@ import { Reveal } from '@/components/Reveal';
 
 export function FeaturedCollections() {
   return (
-    <section id="collections" className="bg-soft-white py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+    <section id="collections" className="bg-soft-white py-14 lg:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <Reveal>
-          <div className="mb-14 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+          <div className="mb-8 md:mb-14 flex flex-col items-start justify-between gap-3 md:flex-row md:items-end">
             <div>
-              <p className="text-xs tracking-[0.2em] uppercase text-muted-grey mb-3">
+              <p className="text-xs tracking-[0.2em] uppercase text-muted-grey mb-2 md:mb-3">
                 Curated Editions
               </p>
-              <h2 className="font-serif text-4xl font-normal text-deep-teal sm:text-5xl">
+              <h2 className="font-serif text-3xl font-normal text-deep-teal sm:text-5xl">
                 Featured Collections
               </h2>
             </div>
@@ -27,9 +27,13 @@ export function FeaturedCollections() {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 no-scrollbar md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:pb-0">
           {COLLECTIONS.map((collection, index) => (
-            <Reveal key={collection.id} delay={index * 0.1}>
+            <Reveal
+              key={collection.id}
+              delay={index * 0.1}
+              className="w-[78vw] shrink-0 snap-center sm:w-[60vw] md:w-auto"
+            >
               <Link href={collection.href} className="group block">
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-warm-ivory">
                   <Image
