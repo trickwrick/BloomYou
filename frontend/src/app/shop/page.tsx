@@ -14,7 +14,7 @@ export default function ShopPage() {
         <section className="bg-gradient-to-b from-light-blue/70 to-soft-white py-14 lg:py-20">
           <div className="mx-auto max-w-7xl px-6 text-center lg:px-10 space-y-3">
             <p className="text-xs tracking-[0.2em] uppercase text-muted-grey">
-              BloomYou Catalog · Demo Showcase
+              BloomYou Catalog
             </p>
             <h1 className="font-serif text-4xl font-normal text-deep-teal sm:text-6xl">
               Shop All Candles

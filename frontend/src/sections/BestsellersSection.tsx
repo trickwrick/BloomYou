@@ -40,7 +40,7 @@ export function BestsellersSection() {
         <Reveal>
           <div className="mb-8 md:mb-14 text-center max-w-2xl mx-auto space-y-2 md:space-y-3">
             <p className="text-xs tracking-[0.2em] uppercase text-muted-grey">
-              Signature Pieces · Demo Showcase
+              Signature Pieces
             </p>
             <h2 className="font-serif text-3xl font-normal text-deep-teal sm:text-5xl">
               Our Bestsellers

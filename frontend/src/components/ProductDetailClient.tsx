@@ -26,7 +26,7 @@ interface ProductDetailClientProps {
 }
 
 const SIZE_OPTIONS = ['Standard (200g)', 'Large (340g)'];
-const WRAP_OPTIONS = ['Classic Ivory Box', 'Pastel Blue Ribbon (+$5 Demo)'];
+const WRAP_OPTIONS = ['Classic Ivory Box', 'Pastel Blue Ribbon (+Rs. 50)'];
 
 export function ProductDetailClient({ product }: ProductDetailClientProps) {
   const sizeOptions =
@@ -152,7 +152,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
         <div className="lg:col-span-6 space-y-6">
           <div>
             <p className="text-xs tracking-[0.2em] uppercase text-muted-grey">
-              BloomYou · Demo Product
+              BloomYou
             </p>
             <h1 className="mt-2 font-serif text-3xl font-normal text-deep-teal sm:text-4xl">
               {product.name}
@@ -166,7 +166,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                   <Star key={i} className="h-3.5 w-3.5 fill-deep-teal stroke-deep-teal" />
                 ))}
               </div>
-              <span>5.0 (Demo Reviews)</span>
+              <span>5.0 (Customer Reviews)</span>
             </div>
 
             {/* Price */}
@@ -186,7 +186,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
           <div className="rounded-xl border border-baby-blue bg-light-blue/50 p-4 space-y-2.5 text-xs text-soft-charcoal/85">
             <div className="flex items-center gap-2.5">
               <Truck className="h-4 w-4 text-deep-teal shrink-0" />
-              <span>Estimated dispatch: 3–5 business days (Demo placeholder)</span>
+              <span>Estimated dispatch: 3–5 business days</span>
             </div>
             <div className="flex items-center gap-2.5">
               <Sparkles className="h-4 w-4 text-deep-teal shrink-0" />
@@ -313,7 +313,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
               onClick={handleAddToCart}
               className="block w-full rounded-full border border-deep-teal bg-baby-blue/60 px-6 py-3.5 text-center text-sm font-medium tracking-wide text-deep-teal transition-all hover:bg-baby-blue"
             >
-              Buy It Now (Demo Preview)
+              Buy It Now
             </Link>
 
             {statusMessage && (
@@ -409,7 +409,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
       <section className="mt-20 border-t border-baby-blue/70 pt-14">
         <div className="mb-10 text-center space-y-2">
           <p className="text-xs tracking-[0.2em] uppercase text-muted-grey">
-            Customer Reviews · Demo
+            Customer Reviews
           </p>
           <h2 className="font-serif text-3xl font-normal text-deep-teal sm:text-4xl">
             What People Love

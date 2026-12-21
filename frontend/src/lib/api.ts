@@ -23,13 +23,13 @@ function mapBackendProduct(item: BackendProduct): ProductItem {
     id: item.slug,
     name: item.name,
     scentNotes: item.shortDescription,
-    pricePlaceholder: `Rs. ${item.price.toFixed(2)} (Demo)`,
+    pricePlaceholder: `Rs. ${item.price.toFixed(2)}`,
     compareAtPlaceholder: item.compareAtPrice
       ? `Rs. ${item.compareAtPrice.toFixed(2)}`
       : undefined,
     image: item.images?.[0] || '/images/product-1.jpg',
     gallery: item.images,
-    sku: `${item.sku} (Demo)`,
+    sku: item.sku,
     collection: item.category,
     description: item.description,
     availableSizes: item.availableSizes,

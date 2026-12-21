@@ -177,7 +177,7 @@ export function CartDrawer() {
               <div className="border-t border-baby-blue/70 bg-warm-ivory/40 px-6 py-5 space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-soft-charcoal">
-                    Subtotal (Demo)
+                    Subtotal
                   </span>
                   <span className="font-serif text-2xl text-deep-teal">
                     Rs. {subtotal.toFixed(2)}
@@ -190,7 +190,7 @@ export function CartDrawer() {
                     onClick={closeCart}
                     className="block w-full rounded-full bg-deep-teal px-6 py-3.5 text-center text-sm font-medium tracking-wide text-soft-white transition-all hover:bg-deep-teal/90"
                   >
-                    Demo Checkout
+                    Proceed to Checkout
                   </Link>
                   <button
                     type="button"

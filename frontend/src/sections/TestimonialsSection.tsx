@@ -10,7 +10,7 @@ export function TestimonialsSection() {
         <Reveal>
           <div className="mb-8 md:mb-14 text-center space-y-2">
             <p className="text-xs tracking-[0.2em] uppercase text-muted-grey">
-              Kind Words · Demo Reviews
+              Kind Words
             </p>
             <h2 className="font-serif text-3xl font-normal text-deep-teal sm:text-5xl">
               Loved in Quiet Spaces
