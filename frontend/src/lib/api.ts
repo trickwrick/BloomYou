@@ -23,9 +23,9 @@ function mapBackendProduct(item: BackendProduct): ProductItem {
     id: item.slug,
     name: item.name,
     scentNotes: item.shortDescription,
-    pricePlaceholder: `$${item.price.toFixed(2)} (Demo)`,
+    pricePlaceholder: `Rs. ${item.price.toFixed(2)} (Demo)`,
     compareAtPlaceholder: item.compareAtPrice
-      ? `$${item.compareAtPrice.toFixed(2)}`
+      ? `Rs. ${item.compareAtPrice.toFixed(2)}`
       : undefined,
     image: item.images?.[0] || '/images/product-1.jpg',
     gallery: item.images,

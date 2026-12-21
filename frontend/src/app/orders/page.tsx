@@ -109,7 +109,7 @@ export default function MyOrdersPage() {
                         {item.quantity} × {item.name} ({item.size})
                       </span>
                       <span className="font-medium text-deep-teal">
-                        ${(item.price * item.quantity).toFixed(2)}
+                        Rs. {(item.price * item.quantity).toFixed(2)}
                       </span>
                     </div>
                   ))}
@@ -117,7 +117,7 @@ export default function MyOrdersPage() {
 
                 <div className="flex justify-between border-t border-baby-blue/60 pt-3 font-serif text-lg text-deep-teal">
                   <span>Total</span>
-                  <span>${order.subtotal.toFixed(2)}</span>
+                  <span>Rs. {order.subtotal.toFixed(2)}</span>
                 </div>
               </div>
             ))}

@@ -363,7 +363,7 @@ export default function CheckoutPage() {
                 </div>
                 <div className="flex justify-between font-serif text-xl text-deep-teal pt-2">
                   <span>Total</span>
-                  <span>${subtotal.toFixed(2)}</span>
+                  <span>Rs. {subtotal.toFixed(2)}</span>
                 </div>
               </div>
 

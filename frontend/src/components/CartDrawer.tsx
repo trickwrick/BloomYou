@@ -180,7 +180,7 @@ export function CartDrawer() {
                     Subtotal (Demo)
                   </span>
                   <span className="font-serif text-2xl text-deep-teal">
-                    ${subtotal.toFixed(2)}
+                    Rs. {subtotal.toFixed(2)}
                   </span>
                 </div>
 
