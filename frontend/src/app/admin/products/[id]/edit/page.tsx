@@ -44,10 +44,10 @@ function EditProductInner() {
 
 export default function EditAdminProductPage() {
   return (
-    <AdminShell>
-      <Suspense fallback={<p className="text-sm text-muted-grey">Loading...</p>}>
+    <Suspense fallback={<p className="p-8 text-sm text-muted-grey">Loading...</p>}>
+      <AdminShell>
         <EditProductInner />
-      </Suspense>
-    </AdminShell>
+      </AdminShell>
+    </Suspense>
   );
 }
