@@ -36,7 +36,7 @@ export function NewsletterContactSection() {
   }
 
   return (
-    <section id="newsletter" className="bg-baby-blue/45 py-12 lg:py-28">
+    <section id="newsletter" className="bg-soft-white py-12 lg:py-28 border-t border-baby-blue/50">
       <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-10">
         <Reveal>
           <div className="rounded-2xl bg-soft-white/80 p-6 sm:bg-transparent sm:p-0">

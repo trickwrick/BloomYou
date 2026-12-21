@@ -4,7 +4,7 @@ import { Mail } from 'lucide-react';
 
 export function Footer() {
   return (
-    <footer className="bg-soft-white border-t border-baby-blue/70 py-10 sm:py-16">
+    <footer className="bg-baby-blue/45 border-t border-baby-blue/70 py-10 sm:py-16">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-10">
           {/* Brand Column */}
