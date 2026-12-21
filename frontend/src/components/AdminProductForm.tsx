@@ -1,9 +1,10 @@
 'use client';
 
 import { ChangeEvent, FormEvent, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Upload } from 'lucide-react';
 import {
   AdminProduct,
   createAdminProduct,
@@ -14,6 +15,12 @@ import {
 interface AdminProductFormProps {
   initialProduct?: AdminProduct;
 }
+
+const CATEGORIES = [
+  'Scented Candles',
+  'Decorative Candles',
+  'Thoughtful Gifts',
+];
 
 export function AdminProductForm({ initialProduct }: AdminProductFormProps) {
   const router = useRouter();
@@ -41,11 +48,20 @@ export function AdminProductForm({ initialProduct }: AdminProductFormProps) {
     featured: initialProduct?.featured ?? false,
     bestseller: initialProduct?.bestseller ?? false,
     active: initialProduct?.active ?? true,
+    metaTitle: '',
+    metaKeywords: '',
+    metaDescription: '',
   });
 
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [formError, setFormError] = useState('');
+
+  const imageList = form.images
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const featuredImage = imageList[0] || '/images/product-1.jpg';
 
   async function handleImageUpload(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -60,13 +76,9 @@ export function AdminProductForm({ initialProduct }: AdminProductFormProps) {
         reader.readAsDataURL(file);
       });
       const res = await uploadAdminImageApi(file.name, dataUrl);
-      const current = form.images
-        .split(',')
-        .map((s) => s.trim())
-        .filter(Boolean);
       setForm((prev) => ({
         ...prev,
-        images: [res.data.url, ...current].join(', '),
+        images: [res.data.url, ...imageList].join(', '),
       }));
     } catch (err) {
       setFormError(err instanceof Error ? err.message : 'Image upload failed.');
@@ -90,10 +102,7 @@ export function AdminProductForm({ initialProduct }: AdminProductFormProps) {
         compareAtPrice: form.compareAtPrice
           ? Number(form.compareAtPrice)
           : undefined,
-        images: form.images
-          .split(',')
-          .map((s) => s.trim())
-          .filter(Boolean),
+        images: imageList,
         category: form.category.trim(),
         fragrance: form.fragrance.trim(),
         availableSizes: form.availableSizes
@@ -122,249 +131,367 @@ export function AdminProductForm({ initialProduct }: AdminProductFormProps) {
   }
 
   return (
-    <div className="max-w-3xl space-y-6">
-      <Link
-        href="/admin/products"
-        className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-deep-teal hover:opacity-75"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" />
-        Back to Products
-      </Link>
+    <form onSubmit={handleSave} className="space-y-6">
+      {/* Top Header */}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-grey">
+            Manage Products · Dashboard &rsaquo; {isEdit ? 'Edit Product' : 'Add New Product'}
+          </p>
+          <h1 className="mt-1 font-serif text-3xl text-deep-teal sm:text-4xl">
+            {isEdit ? 'Edit Product' : 'Add New Product'}
+          </h1>
+        </div>
 
-      <div>
-        <h1 className="font-serif text-3xl text-deep-teal sm:text-4xl">
-          {isEdit ? 'Edit Product' : 'Add New Product'}
-        </h1>
-        <p className="mt-1 text-sm text-muted-grey">
-          {isEdit
-            ? 'Update product details, pricing, and stock.'
-            : 'Create a new candle listing for your BloomYou store.'}
-        </p>
+        <Link
+          href="/admin/products"
+          className="inline-flex items-center gap-2 rounded-full border border-baby-blue bg-soft-white px-4 py-2 text-xs font-medium text-deep-teal hover:bg-light-blue"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back to Products
+        </Link>
       </div>
 
-      <form
-        onSubmit={handleSave}
-        className="space-y-5 rounded-2xl border border-baby-blue bg-soft-white p-6 sm:p-8 text-sm"
-      >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
-              Name *
-            </label>
-            <input
-              required
-              value={form.name}
-              onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="w-full rounded-lg border border-deep-teal/20 px-3.5 py-2.5"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
-              Slug *
-            </label>
-            <input
-              required
-              value={form.slug}
-              onChange={(e) => setForm({ ...form, slug: e.target.value })}
-              className="w-full rounded-lg border border-deep-teal/20 px-3.5 py-2.5"
-            />
-          </div>
+      {formError && (
+        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
+          {formError}
         </div>
+      )}
 
-        <div>
-          <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
-            Short Description *
-          </label>
-          <input
-            required
-            value={form.shortDescription}
-            onChange={(e) =>
-              setForm({ ...form, shortDescription: e.target.value })
-            }
-            className="w-full rounded-lg border border-deep-teal/20 px-3.5 py-2.5"
-          />
-        </div>
+      {/* 2-Column WordPress/WooCommerce-Style Layout */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        {/* Left Main Column */}
+        <div className="lg:col-span-8 space-y-6 text-sm">
+          {/* Card 1: Basic Info */}
+          <div className="rounded-2xl border border-baby-blue bg-soft-white p-6 space-y-4">
+            <h2 className="font-serif text-xl text-deep-teal border-b border-baby-blue/60 pb-2.5">
+              {isEdit ? 'Product Information' : 'Add New'}
+            </h2>
 
-        <div>
-          <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
-            Full Description *
-          </label>
-          <textarea
-            required
-            rows={4}
-            value={form.description}
-            onChange={(e) => setForm({ ...form, description: e.target.value })}
-            className="w-full rounded-lg border border-deep-teal/20 px-3.5 py-2.5"
-          />
-        </div>
+            <div>
+              <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
+                Product Name / Title *
+              </label>
+              <input
+                required
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                placeholder="e.g. Cloud & White Linen"
+                className="w-full rounded-lg border border-deep-teal/20 px-3.5 py-2.5 focus:border-deep-teal focus:outline-none"
+              />
+            </div>
 
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <div>
-            <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
-              Price (Rs.) *
-            </label>
-            <input
-              type="number"
-              min="0"
-              step="0.01"
-              required
-              value={form.price}
-              onChange={(e) => setForm({ ...form, price: e.target.value })}
-              className="w-full rounded-lg border border-deep-teal/20 px-3.5 py-2.5"
-            />
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <div>
+                <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
+                  Slug *
+                </label>
+                <input
+                  required
+                  value={form.slug}
+                  onChange={(e) => setForm({ ...form, slug: e.target.value })}
+                  placeholder="cloud-linen"
+                  className="w-full rounded-lg border border-deep-teal/20 px-3 py-2 focus:border-deep-teal focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
+                  SKU *
+                </label>
+                <input
+                  required
+                  value={form.sku}
+                  onChange={(e) => setForm({ ...form, sku: e.target.value })}
+                  placeholder="BY-CL-001"
+                  className="w-full rounded-lg border border-deep-teal/20 px-3 py-2 focus:border-deep-teal focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
+                  Price (Rs.) *
+                </label>
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  required
+                  value={form.price}
+                  onChange={(e) => setForm({ ...form, price: e.target.value })}
+                  className="w-full rounded-lg border border-deep-teal/20 px-3 py-2 focus:border-deep-teal focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
+                  Stock *
+                </label>
+                <input
+                  type="number"
+                  min="0"
+                  required
+                  value={form.stock}
+                  onChange={(e) => setForm({ ...form, stock: e.target.value })}
+                  className="w-full rounded-lg border border-deep-teal/20 px-3 py-2 focus:border-deep-teal focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
+                Short Description *
+              </label>
+              <input
+                required
+                value={form.shortDescription}
+                onChange={(e) =>
+                  setForm({ ...form, shortDescription: e.target.value })
+                }
+                placeholder="Cotton blossom, bergamot, soft musk"
+                className="w-full rounded-lg border border-deep-teal/20 px-3.5 py-2.5 focus:border-deep-teal focus:outline-none"
+              />
+            </div>
           </div>
-          <div>
-            <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
-              Compare At
-            </label>
-            <input
-              type="number"
-              min="0"
-              step="0.01"
-              value={form.compareAtPrice}
+
+          {/* Card 2: Description */}
+          <div className="rounded-2xl border border-baby-blue bg-soft-white p-6 space-y-3">
+            <h2 className="font-serif text-xl text-deep-teal border-b border-baby-blue/60 pb-2.5">
+              Description *
+            </h2>
+            <textarea
+              required
+              rows={5}
+              value={form.description}
               onChange={(e) =>
-                setForm({ ...form, compareAtPrice: e.target.value })
+                setForm({ ...form, description: e.target.value })
               }
-              className="w-full rounded-lg border border-deep-teal/20 px-3.5 py-2.5"
+              placeholder="Write the full product story and scent notes..."
+              className="w-full rounded-lg border border-deep-teal/20 px-3.5 py-2.5 focus:border-deep-teal focus:outline-none"
             />
           </div>
-          <div>
-            <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
-              SKU *
+
+          {/* Card 3: Other Candle Details */}
+          <div className="rounded-2xl border border-baby-blue bg-soft-white p-6 space-y-4">
+            <h2 className="font-serif text-xl text-deep-teal border-b border-baby-blue/60 pb-2.5">
+              Other Details
+            </h2>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div>
+                <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
+                  Compare At (Rs.)
+                </label>
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={form.compareAtPrice}
+                  onChange={(e) =>
+                    setForm({ ...form, compareAtPrice: e.target.value })
+                  }
+                  className="w-full rounded-lg border border-deep-teal/20 px-3 py-2"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
+                  Fragrance Notes
+                </label>
+                <input
+                  value={form.fragrance}
+                  onChange={(e) =>
+                    setForm({ ...form, fragrance: e.target.value })
+                  }
+                  className="w-full rounded-lg border border-deep-teal/20 px-3 py-2"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
+                  Available Sizes
+                </label>
+                <input
+                  value={form.availableSizes}
+                  onChange={(e) =>
+                    setForm({ ...form, availableSizes: e.target.value })
+                  }
+                  className="w-full rounded-lg border border-deep-teal/20 px-3 py-2"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Card 4: SEO - Meta Tags */}
+          <div className="rounded-2xl border border-baby-blue bg-soft-white p-6 space-y-4">
+            <div>
+              <h2 className="font-serif text-xl text-deep-teal">
+                SEO - Meta Tags
+              </h2>
+              <p className="text-xs text-muted-grey mt-0.5">
+                Define product meta title, keywords, and description for search engines.
+              </p>
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-deep-teal mb-1">
+                Meta Title
+              </label>
+              <input
+                maxLength={70}
+                value={form.metaTitle}
+                onChange={(e) =>
+                  setForm({ ...form, metaTitle: e.target.value })
+                }
+                placeholder="Max length 70 characters"
+                className="w-full rounded-lg border border-deep-teal/20 px-3.5 py-2"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-deep-teal mb-1">
+                Meta Keywords
+              </label>
+              <input
+                maxLength={160}
+                value={form.metaKeywords}
+                onChange={(e) =>
+                  setForm({ ...form, metaKeywords: e.target.value })
+                }
+                placeholder="Max length 160 characters"
+                className="w-full rounded-lg border border-deep-teal/20 px-3.5 py-2"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-deep-teal mb-1">
+                Meta Description
+              </label>
+              <textarea
+                rows={2}
+                maxLength={250}
+                value={form.metaDescription}
+                onChange={(e) =>
+                  setForm({ ...form, metaDescription: e.target.value })
+                }
+                placeholder="Max length 250 characters"
+                className="w-full rounded-lg border border-deep-teal/20 px-3.5 py-2"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Right Sidebar Column */}
+        <div className="lg:col-span-4 space-y-6 text-sm">
+          {/* Publish Card */}
+          <div className="rounded-2xl border border-baby-blue bg-soft-white p-6 space-y-4">
+            <h2 className="font-serif text-xl text-deep-teal border-b border-baby-blue/60 pb-2.5">
+              Publish
+            </h2>
+            <div className="space-y-2.5">
+              <label className="flex items-center gap-2.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={form.active}
+                  onChange={(e) =>
+                    setForm({ ...form, active: e.target.checked })
+                  }
+                  className="accent-deep-teal"
+                />
+                <span>Active (Visible in Store)</span>
+              </label>
+              <label className="flex items-center gap-2.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={form.featured}
+                  onChange={(e) =>
+                    setForm({ ...form, featured: e.target.checked })
+                  }
+                  className="accent-deep-teal"
+                />
+                <span>Featured Product</span>
+              </label>
+              <label className="flex items-center gap-2.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={form.bestseller}
+                  onChange={(e) =>
+                    setForm({ ...form, bestseller: e.target.checked })
+                  }
+                  className="accent-deep-teal"
+                />
+                <span>Bestseller</span>
+              </label>
+            </div>
+
+            <button
+              type="submit"
+              disabled={saving}
+              className="w-full rounded-full bg-deep-teal px-6 py-3 text-sm font-medium text-soft-white transition-colors hover:bg-deep-teal/90 disabled:opacity-60"
+            >
+              {saving ? 'Publishing...' : isEdit ? 'Update Product' : 'Publish'}
+            </button>
+          </div>
+
+          {/* Categories Card */}
+          <div className="rounded-2xl border border-baby-blue bg-soft-white p-6 space-y-3">
+            <h2 className="font-serif text-xl text-deep-teal border-b border-baby-blue/60 pb-2.5">
+              Categories *
+            </h2>
+            <div className="space-y-2">
+              {CATEGORIES.map((cat) => (
+                <label key={cat} className="flex items-center gap-2.5 cursor-pointer">
+                  <input
+                    type="radio"
+                    name="category"
+                    checked={form.category === cat}
+                    onChange={() => setForm({ ...form, category: cat })}
+                    className="accent-deep-teal"
+                  />
+                  <span>{cat}</span>
+                </label>
+              ))}
+            </div>
+            <Link
+              href="/admin/categories"
+              className="inline-block pt-1 text-xs font-medium text-deep-teal underline underline-offset-4"
+            >
+              + Add New Category
+            </Link>
+          </div>
+
+          {/* Featured Image Card */}
+          <div className="rounded-2xl border border-baby-blue bg-soft-white p-6 space-y-3">
+            <h2 className="font-serif text-xl text-deep-teal border-b border-baby-blue/60 pb-2.5">
+              Featured Image
+            </h2>
+            <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-warm-ivory border border-baby-blue/60">
+              <Image
+                src={featuredImage}
+                alt="Featured preview"
+                fill
+                sizes="320px"
+                className="object-cover"
+              />
+            </div>
+            <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-deep-teal underline underline-offset-4">
+              <Upload className="h-3.5 w-3.5" />
+              {uploading ? 'Uploading...' : 'Set / Upload Product Image'}
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                onChange={handleImageUpload}
+                className="hidden"
+              />
             </label>
-            <input
-              required
-              value={form.sku}
-              onChange={(e) => setForm({ ...form, sku: e.target.value })}
-              className="w-full rounded-lg border border-deep-teal/20 px-3.5 py-2.5"
-            />
           </div>
-          <div>
-            <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
-              Stock *
-            </label>
-            <input
-              type="number"
-              min="0"
-              required
-              value={form.stock}
-              onChange={(e) => setForm({ ...form, stock: e.target.value })}
-              className="w-full rounded-lg border border-deep-teal/20 px-3.5 py-2.5"
+
+          {/* Product Gallery Card */}
+          <div className="rounded-2xl border border-baby-blue bg-soft-white p-6 space-y-3">
+            <h2 className="font-serif text-xl text-deep-teal border-b border-baby-blue/60 pb-2.5">
+              Product Gallery
+            </h2>
+            <textarea
+              rows={3}
+              value={form.images}
+              onChange={(e) => setForm({ ...form, images: e.target.value })}
+              placeholder="Comma-separated image URLs"
+              className="w-full rounded-lg border border-deep-teal/20 px-3 py-2 text-xs"
             />
           </div>
         </div>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
-              Category *
-            </label>
-            <input
-              required
-              value={form.category}
-              onChange={(e) => setForm({ ...form, category: e.target.value })}
-              className="w-full rounded-lg border border-deep-teal/20 px-3.5 py-2.5"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
-              Fragrance
-            </label>
-            <input
-              value={form.fragrance}
-              onChange={(e) => setForm({ ...form, fragrance: e.target.value })}
-              className="w-full rounded-lg border border-deep-teal/20 px-3.5 py-2.5"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
-            Available Sizes (comma separated)
-          </label>
-          <input
-            value={form.availableSizes}
-            onChange={(e) =>
-              setForm({ ...form, availableSizes: e.target.value })
-            }
-            className="w-full rounded-lg border border-deep-teal/20 px-3.5 py-2.5"
-          />
-        </div>
-
-        <div>
-          <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
-            Images (comma separated URLs or upload below)
-          </label>
-          <input
-            value={form.images}
-            onChange={(e) => setForm({ ...form, images: e.target.value })}
-            className="w-full rounded-lg border border-deep-teal/20 px-3.5 py-2.5"
-          />
-          <input
-            type="file"
-            accept="image/png,image/jpeg,image/webp"
-            onChange={handleImageUpload}
-            className="mt-2 block text-xs text-muted-grey"
-          />
-          {uploading && (
-            <p className="mt-1 text-xs text-deep-teal">Uploading image...</p>
-          )}
-        </div>
-
-        <div className="flex flex-wrap gap-6 pt-2">
-          <label className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              checked={form.featured}
-              onChange={(e) => setForm({ ...form, featured: e.target.checked })}
-              className="accent-deep-teal"
-            />
-            Featured
-          </label>
-          <label className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              checked={form.bestseller}
-              onChange={(e) =>
-                setForm({ ...form, bestseller: e.target.checked })
-              }
-              className="accent-deep-teal"
-            />
-            Bestseller
-          </label>
-          <label className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              checked={form.active}
-              onChange={(e) => setForm({ ...form, active: e.target.checked })}
-              className="accent-deep-teal"
-            />
-            Active
-          </label>
-        </div>
-
-        {formError && (
-          <p className="rounded-lg bg-red-50 px-3.5 py-2 text-xs text-red-700">
-            {formError}
-          </p>
-        )}
-
-        <div className="flex justify-end gap-3 pt-3">
-          <Link
-            href="/admin/products"
-            className="rounded-full border border-deep-teal/25 px-6 py-2.5 text-sm text-deep-teal"
-          >
-            Cancel
-          </Link>
-          <button
-            type="submit"
-            disabled={saving}
-            className="rounded-full bg-deep-teal px-7 py-2.5 text-sm font-medium text-soft-white disabled:opacity-60"
-          >
-            {saving ? 'Saving...' : isEdit ? 'Update Product' : 'Create Product'}
-          </button>
-        </div>
-      </form>
-    </div>
+      </div>
+    </form>
   );
 }
