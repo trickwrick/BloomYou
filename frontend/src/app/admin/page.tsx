@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -199,7 +199,7 @@ export default function AdminDashboardPage() {
                       </div>
                       <div className="text-right">
                         <p className="font-medium text-deep-teal">
-                          Rs. {p.price.toFixed(2)}
+                          ₹{p.price.toFixed(2)}
                         </p>
                         <p className="text-xs text-muted-grey">
                           Stock: {p.stock} · {p.active ? 'Active' : 'Inactive'}

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import Image from 'next/image';
@@ -26,7 +26,7 @@ interface ProductDetailClientProps {
 }
 
 const SIZE_OPTIONS = ['Standard (200g)', 'Large (340g)'];
-const WRAP_OPTIONS = ['Classic Ivory Box', 'Pastel Blue Ribbon (+Rs. 50)'];
+const WRAP_OPTIONS = ['Classic Ivory Box', 'Pastel Blue Ribbon (+₹50)'];
 
 export function ProductDetailClient({ product }: ProductDetailClientProps) {
   const sizeOptions =

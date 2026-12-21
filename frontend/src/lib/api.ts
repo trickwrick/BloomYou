@@ -1,4 +1,4 @@
-import { ContactPayload, ProductItem } from '@/types';
+﻿import { ContactPayload, ProductItem } from '@/types';
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
@@ -23,9 +23,9 @@ function mapBackendProduct(item: BackendProduct): ProductItem {
     id: item.slug,
     name: item.name,
     scentNotes: item.shortDescription,
-    pricePlaceholder: `Rs. ${item.price.toFixed(2)}`,
+    pricePlaceholder: `₹${item.price.toFixed(2)}`,
     compareAtPlaceholder: item.compareAtPrice
-      ? `Rs. ${item.compareAtPrice.toFixed(2)}`
+      ? `₹${item.compareAtPrice.toFixed(2)}`
       : undefined,
     image: item.images?.[0] || '/images/product-1.jpg',
     gallery: item.images,

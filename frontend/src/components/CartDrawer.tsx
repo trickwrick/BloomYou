@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import Image from 'next/image';
 import Link from 'next/link';
@@ -180,7 +180,7 @@ export function CartDrawer() {
                     Subtotal
                   </span>
                   <span className="font-serif text-2xl text-deep-teal">
-                    Rs. {subtotal.toFixed(2)}
+                    ₹{subtotal.toFixed(2)}
                   </span>
                 </div>
 

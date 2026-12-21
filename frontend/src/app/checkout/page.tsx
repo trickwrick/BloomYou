@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { FormEvent, useState } from 'react';
 import Image from 'next/image';
@@ -363,7 +363,7 @@ export default function CheckoutPage() {
                 </div>
                 <div className="flex justify-between font-serif text-xl text-deep-teal pt-2">
                   <span>Total</span>
-                  <span>Rs. {subtotal.toFixed(2)}</span>
+                  <span>₹{subtotal.toFixed(2)}</span>
                 </div>
               </div>
 

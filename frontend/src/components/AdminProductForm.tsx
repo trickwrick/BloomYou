@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { ChangeEvent, FormEvent, useState } from 'react';
 import Image from 'next/image';
@@ -219,7 +219,7 @@ export function AdminProductForm({ initialProduct }: AdminProductFormProps) {
               </div>
               <div>
                 <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
-                  Price (Rs.) *
+                  Price (₹) *
                 </label>
                 <input
                   type="number"
@@ -281,7 +281,7 @@ export function AdminProductForm({ initialProduct }: AdminProductFormProps) {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
                 <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
-                  Compare At (Rs.)
+                  Compare At (₹)
                 </label>
                 <input
                   type="number"

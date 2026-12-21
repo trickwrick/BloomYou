@@ -1,4 +1,4 @@
-import {
+﻿import {
   BrandHighlight,
   CollectionItem,
   ProductItem,
@@ -38,8 +38,8 @@ export const BESTSELLERS: ProductItem[] = [
     id: 'demo-cloud-linen',
     name: 'Cloud & White Linen',
     scentNotes: 'Cotton blossom, bergamot, soft musk',
-    pricePlaceholder: 'Rs. 38.00',
-    compareAtPlaceholder: 'Rs. 46.00',
+    pricePlaceholder: '₹38.00',
+    compareAtPlaceholder: '₹46.00',
     image: '/images/product-1.jpg',
     gallery: [
       '/images/product-1.jpg',
@@ -56,8 +56,8 @@ export const BESTSELLERS: ProductItem[] = [
     id: 'demo-ivory-nectar',
     name: 'Warm Ivory Nectar',
     scentNotes: 'Chamomile, oat milk, sandalwood',
-    pricePlaceholder: 'Rs. 42.00',
-    compareAtPlaceholder: 'Rs. 50.00',
+    pricePlaceholder: '₹42.00',
+    compareAtPlaceholder: '₹50.00',
     image: '/images/product-2.jpg',
     gallery: [
       '/images/product-2.jpg',
@@ -74,8 +74,8 @@ export const BESTSELLERS: ProductItem[] = [
     id: 'demo-arch-pillar',
     name: 'Sculpted Arch Pillar',
     scentNotes: 'Unscented decorative wax',
-    pricePlaceholder: 'Rs. 34.00',
-    compareAtPlaceholder: 'Rs. 40.00',
+    pricePlaceholder: '₹34.00',
+    compareAtPlaceholder: '₹40.00',
     image: '/images/product-3.jpg',
     gallery: [
       '/images/product-3.jpg',
@@ -92,8 +92,8 @@ export const BESTSELLERS: ProductItem[] = [
     id: 'demo-morning-dew',
     name: 'Morning Dew Duo',
     scentNotes: 'Diffuser & votive set',
-    pricePlaceholder: 'Rs. 56.00',
-    compareAtPlaceholder: 'Rs. 68.00',
+    pricePlaceholder: '₹56.00',
+    compareAtPlaceholder: '₹68.00',
     image: '/images/product-4.jpg',
     gallery: [
       '/images/product-4.jpg',

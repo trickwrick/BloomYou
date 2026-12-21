@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
@@ -206,7 +206,7 @@ export default function AdminProductsPage() {
                     <td className="px-4 py-3.5 text-muted-grey">{p.sku}</td>
                     <td className="px-4 py-3.5">{p.category}</td>
                     <td className="px-4 py-3.5 font-medium text-deep-teal">
-                      Rs. {p.price.toFixed(2)}
+                      ₹{p.price.toFixed(2)}
                     </td>
                     <td className="px-4 py-3.5">{p.stock}</td>
                     <td className="px-4 py-3.5">

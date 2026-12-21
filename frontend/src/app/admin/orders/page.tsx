@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useState } from 'react';
 import { AdminShell } from '@/components/AdminShell';
@@ -116,7 +116,7 @@ export default function AdminOrdersPage() {
                       {o.items.map((i) => `${i.quantity}× ${i.name}`).join(', ')}
                     </td>
                     <td className="px-4 py-3.5 font-medium text-deep-teal">
-                      Rs. {o.subtotal.toFixed(2)}
+                      ₹{o.subtotal.toFixed(2)}
                     </td>
                     <td className="px-4 py-3.5">
                       <select
