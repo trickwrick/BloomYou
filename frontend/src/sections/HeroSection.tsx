@@ -41,12 +41,12 @@ export function HeroSection() {
       className="relative overflow-hidden bg-gradient-to-b from-light-blue via-baby-blue/35 to-soft-white"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-4 py-5 md:py-20 lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-24">
-        {/* Left Editorial Content (Second on mobile, First on desktop) */}
+        {/* Left Editorial Content (Hidden on mobile, First on desktop) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="order-2 lg:order-1 lg:col-span-6 space-y-4 sm:space-y-7"
+          className="hidden lg:block lg:order-1 lg:col-span-6 space-y-7"
         >
           <p className="inline-block rounded-full bg-soft-white/80 px-4 py-1.5 text-xs tracking-[0.2em] uppercase text-deep-teal border border-baby-blue">
             Candles &amp; Home Fragrance
