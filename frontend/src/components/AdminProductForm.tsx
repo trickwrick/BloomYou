@@ -27,6 +27,15 @@ export function AdminProductForm({ initialProduct }: AdminProductFormProps) {
   const router = useRouter();
   const isEdit = Boolean(initialProduct?._id);
 
+  const [mainImage, setMainImage] = useState(
+    initialProduct?.images?.[0] || '/images/product-1.jpg'
+  );
+  const [galleryImages, setGalleryImages] = useState<[string, string, string]>([
+    initialProduct?.images?.[1] || '',
+    initialProduct?.images?.[2] || '',
+    initialProduct?.images?.[3] || '',
+  ]);
+
   const [form, setForm] = useState({
     name: initialProduct?.name || '',
     slug: initialProduct?.slug || '',
@@ -36,9 +45,6 @@ export function AdminProductForm({ initialProduct }: AdminProductFormProps) {
     compareAtPrice: initialProduct?.compareAtPrice
       ? String(initialProduct.compareAtPrice)
       : '',
-    images: initialProduct?.images?.length
-      ? initialProduct.images.join(', ')
-      : '/images/product-1.jpg',
     category: initialProduct?.category || 'Scented Candles',
     fragrance: initialProduct?.fragrance || '',
     availableSizes: initialProduct?.availableSizes?.length
@@ -55,19 +61,16 @@ export function AdminProductForm({ initialProduct }: AdminProductFormProps) {
   });
 
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState(false);
+  const [uploadingSlot, setUploadingSlot] = useState<string | null>(null);
   const [formError, setFormError] = useState('');
 
-  const imageList = form.images
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean);
-  const featuredImage = imageList[0] || '/images/product-1.jpg';
-
-  async function handleImageUpload(e: ChangeEvent<HTMLInputElement>) {
+  async function handleSlotUpload(
+    e: ChangeEvent<HTMLInputElement>,
+    slot: 'main' | 0 | 1 | 2
+  ) {
     const file = e.target.files?.[0];
     if (!file) return;
-    setUploading(true);
+    setUploadingSlot(String(slot));
     setFormError('');
     try {
       const dataUrl = await new Promise<string>((resolve, reject) => {
@@ -77,14 +80,19 @@ export function AdminProductForm({ initialProduct }: AdminProductFormProps) {
         reader.readAsDataURL(file);
       });
       const res = await uploadAdminImageApi(file.name, dataUrl);
-      setForm((prev) => ({
-        ...prev,
-        images: [res.data.url, ...imageList].join(', '),
-      }));
+      if (slot === 'main') {
+        setMainImage(res.data.url);
+      } else {
+        setGalleryImages((prev) => {
+          const next: [string, string, string] = [...prev] as [string, string, string];
+          next[slot] = res.data.url;
+          return next;
+        });
+      }
     } catch (err) {
       setFormError(err instanceof Error ? err.message : 'Image upload failed.');
     } finally {
-      setUploading(false);
+      setUploadingSlot(null);
     }
   }
 
@@ -103,7 +111,9 @@ export function AdminProductForm({ initialProduct }: AdminProductFormProps) {
         compareAtPrice: form.compareAtPrice
           ? Number(form.compareAtPrice)
           : undefined,
-        images: imageList,
+        images: [mainImage, ...galleryImages]
+          .map((s) => s.trim())
+          .filter(Boolean),
         category: form.category.trim(),
         fragrance: form.fragrance.trim(),
         availableSizes: form.availableSizes
@@ -449,41 +459,90 @@ export function AdminProductForm({ initialProduct }: AdminProductFormProps) {
           {/* Featured Image Card */}
           <div className="rounded-2xl border border-baby-blue bg-soft-white p-6 space-y-3">
             <h2 className="font-serif text-xl text-deep-teal border-b border-baby-blue/60 pb-2.5">
-              Featured Image
+              Main Image *
             </h2>
             <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-warm-ivory border border-baby-blue/60">
               <Image
-                src={featuredImage}
-                alt="Featured preview"
+                src={mainImage || '/images/product-1.jpg'}
+                alt="Main preview"
                 fill
                 sizes="320px"
                 className="object-cover"
               />
             </div>
+            <input
+              value={mainImage}
+              onChange={(e) => setMainImage(e.target.value)}
+              placeholder="Main image URL"
+              className="w-full rounded-lg border border-deep-teal/20 px-3 py-1.5 text-xs"
+            />
             <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-deep-teal underline underline-offset-4">
               <Upload className="h-3.5 w-3.5" />
-              {uploading ? 'Uploading...' : 'Set / Upload Product Image'}
+              {uploadingSlot === 'main' ? 'Uploading...' : 'Upload Main Image'}
               <input
                 type="file"
                 accept="image/png,image/jpeg,image/webp"
-                onChange={handleImageUpload}
+                onChange={(e) => handleSlotUpload(e, 'main')}
                 className="hidden"
               />
             </label>
           </div>
 
-          {/* Product Gallery Card */}
-          <div className="rounded-2xl border border-baby-blue bg-soft-white p-6 space-y-3">
+          {/* Product Gallery Card (3 Slots) */}
+          <div className="rounded-2xl border border-baby-blue bg-soft-white p-6 space-y-4">
             <h2 className="font-serif text-xl text-deep-teal border-b border-baby-blue/60 pb-2.5">
-              Product Gallery
+              Product Gallery (3 Images)
             </h2>
-            <textarea
-              rows={3}
-              value={form.images}
-              onChange={(e) => setForm({ ...form, images: e.target.value })}
-              placeholder="Comma-separated image URLs"
-              className="w-full rounded-lg border border-deep-teal/20 px-3 py-2 text-xs"
-            />
+            {([0, 1, 2] as const).map((slot) => (
+              <div
+                key={slot}
+                className="flex items-center gap-3 rounded-xl border border-baby-blue/60 bg-light-blue/25 p-2.5"
+              >
+                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-warm-ivory">
+                  {galleryImages[slot] ? (
+                    <Image
+                      src={galleryImages[slot]}
+                      alt={`Gallery ${slot + 1}`}
+                      fill
+                      sizes="56px"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <span className="flex h-full w-full items-center justify-center text-[10px] text-muted-grey">
+                      #{slot + 1}
+                    </span>
+                  )}
+                </div>
+                <div className="flex-1 space-y-1.5 min-w-0">
+                  <input
+                    value={galleryImages[slot]}
+                    onChange={(e) =>
+                      setGalleryImages((prev) => {
+                        const next: [string, string, string] = [...prev] as [
+                          string,
+                          string,
+                          string,
+                        ];
+                        next[slot] = e.target.value;
+                        return next;
+                      })
+                    }
+                    placeholder={`Gallery image ${slot + 1} URL`}
+                    className="w-full rounded border border-deep-teal/20 bg-soft-white px-2.5 py-1 text-xs"
+                  />
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-medium text-deep-teal underline">
+                    <Upload className="h-3 w-3" />
+                    {uploadingSlot === String(slot) ? 'Uploading...' : 'Upload'}
+                    <input
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp"
+                      onChange={(e) => handleSlotUpload(e, slot)}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
