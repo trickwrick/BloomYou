@@ -35,17 +35,17 @@ export function BestsellersSection() {
   }, []);
 
   return (
-    <section id="bestsellers" className="bg-soft-white py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+    <section id="bestsellers" className="bg-soft-white py-14 lg:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <Reveal>
-          <div className="mb-14 text-center max-w-2xl mx-auto space-y-3">
+          <div className="mb-8 md:mb-14 text-center max-w-2xl mx-auto space-y-2 md:space-y-3">
             <p className="text-xs tracking-[0.2em] uppercase text-muted-grey">
               Signature Pieces · Demo Showcase
             </p>
-            <h2 className="font-serif text-4xl font-normal text-deep-teal sm:text-5xl">
+            <h2 className="font-serif text-3xl font-normal text-deep-teal sm:text-5xl">
               Our Bestsellers
             </h2>
-            <p className="text-sm text-muted-grey">
+            <p className="text-xs sm:text-sm text-muted-grey">
               {loading
                 ? 'Loading collection...'
                 : 'Sample product presentation connected to BloomYou catalog.'}
@@ -53,7 +53,7 @@ export function BestsellersSection() {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3.5 sm:gap-6 lg:grid-cols-4 lg:gap-8">
           {products.map((product, index) => (
             <Reveal key={product.id} delay={index * 0.08}>
               <div className="group flex flex-col">
@@ -82,25 +82,25 @@ export function BestsellersSection() {
                   </button>
                 </div>
 
-                <div className="mt-4 flex flex-1 flex-col justify-between space-y-3">
+                <div className="mt-3 sm:mt-4 flex flex-1 flex-col justify-between space-y-2 sm:space-y-3">
                   <div>
-                    <h3 className="font-serif text-xl font-normal text-deep-teal">
+                    <h3 className="font-serif text-base sm:text-xl font-normal text-deep-teal line-clamp-1">
                       {product.name}
                     </h3>
-                    <p className="mt-1 text-xs text-muted-grey">
+                    <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-xs text-muted-grey line-clamp-1">
                       {product.scentNotes}
                     </p>
                   </div>
 
                   <div className="flex items-center justify-between pt-1">
-                    <span className="text-sm font-medium text-soft-charcoal">
+                    <span className="text-xs sm:text-sm font-medium text-soft-charcoal">
                       {product.pricePlaceholder}
                     </span>
                     <Link
                       href={`/products/${product.id}`}
-                      className="text-xs font-medium tracking-wider uppercase text-deep-teal underline underline-offset-4 transition-opacity hover:opacity-70"
+                      className="text-[11px] sm:text-xs font-medium tracking-wider uppercase text-deep-teal underline underline-offset-4 transition-opacity hover:opacity-70"
                     >
-                      View Product
+                      View
                     </Link>
                   </div>
                 </div>
