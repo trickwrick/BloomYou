@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { Mail } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -88,16 +88,44 @@ export function Footer() {
             <p className="text-sm text-muted-grey">
               Studio Address Placeholder
             </p>
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="BloomYou Instagram (placeholder)"
-              className="inline-flex items-center gap-2 pt-1 text-sm text-deep-teal hover:opacity-75 transition-opacity"
-            >
-              <ArrowUpRight className="h-4 w-4 stroke-[1.5]" />
-              Instagram · @bloomyou (Placeholder)
-            </a>
+            <div className="flex items-center gap-3 pt-2">
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                title="Instagram"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-baby-blue bg-light-blue/60 text-deep-teal transition-colors hover:bg-baby-blue"
+              >
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+              </a>
+
+              <a
+                href="https://wa.me/919999999999"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="WhatsApp"
+                title="WhatsApp"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-baby-blue bg-light-blue/60 text-deep-teal transition-colors hover:bg-baby-blue"
+              >
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+              </a>
+
+              <a
+                href="mailto:hello@bloomyou.example"
+                aria-label="Email"
+                title="Email"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-baby-blue bg-light-blue/60 text-deep-teal transition-colors hover:bg-baby-blue"
+              >
+                <Mail className="h-4 w-4 stroke-[1.75]" />
+              </a>
+            </div>
           </div>
         </div>
 
