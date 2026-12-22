@@ -84,6 +84,7 @@ export interface OrderRecord {
 }
 
 export async function createOrderApi(payload: {
+  paymentMethod?: 'COD' | 'UPI';
   shippingAddress: {
     fullName: string;
     email?: string;

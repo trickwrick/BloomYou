@@ -24,7 +24,7 @@ export interface IOrder extends Document {
   };
   items: IOrderItem[];
   subtotal: number;
-  paymentMethod: 'COD';
+  paymentMethod: 'COD' | 'UPI';
   status: 'Pending' | 'Confirmed' | 'Shipped' | 'Delivered' | 'Cancelled';
   createdAt: Date;
   updatedAt: Date;
@@ -75,7 +75,7 @@ const OrderSchema = new Schema<IOrder>(
     },
     paymentMethod: {
       type: String,
-      enum: ['COD'],
+      enum: ['COD', 'UPI'],
       default: 'COD',
     },
     status: {

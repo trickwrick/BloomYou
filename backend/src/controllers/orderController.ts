@@ -17,7 +17,8 @@ export async function createOrder(
       throw new AppError('Authentication required.', 401);
     }
 
-    const { shippingAddress, items } = req.body as {
+    const { shippingAddress, items, paymentMethod = 'COD' } = req.body as {
+      paymentMethod?: 'COD' | 'UPI';
       shippingAddress?: {
         fullName?: string;
         email?: string;
@@ -64,7 +65,7 @@ export async function createOrder(
       shippingAddress,
       items,
       subtotal,
-      paymentMethod: 'COD',
+      paymentMethod: paymentMethod === 'UPI' ? 'UPI' : 'COD',
       status: 'Pending',
     });
 

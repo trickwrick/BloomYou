@@ -41,6 +41,7 @@ export default function CheckoutPage() {
   const [address, setAddress] = useState('');
   const [city, setCity] = useState('');
   const [postalCode, setPostalCode] = useState('');
+  const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'COD'>('UPI');
   const [placing, setPlacing] = useState(false);
   const [error, setError] = useState('');
 
@@ -48,6 +49,9 @@ export default function CheckoutPage() {
     (sum, item) => sum + parseDemoPrice(item.pricePlaceholder) * item.quantity,
     0
   );
+
+  const upiId = process.env.NEXT_PUBLIC_UPI_ID || 'bloomyou@upi';
+  const upiLink = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent('BloomYou')}&am=${subtotal.toFixed(2)}&cu=INR`;
 
   async function handleSendOtp() {
     setOtpLoading(true);
@@ -91,6 +95,7 @@ export default function CheckoutPage() {
 
     try {
       await createOrderApi({
+        paymentMethod,
         shippingAddress: {
           fullName: fullName.trim(),
           email: email.trim() || undefined,
@@ -303,8 +308,55 @@ export default function CheckoutPage() {
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-baby-blue bg-light-blue/50 p-4 text-xs text-deep-teal">
-                  Payment Method: <strong>Cash on Delivery (COD)</strong>
+                <div className="space-y-3 pt-1">
+                  <label className="block text-xs font-medium uppercase tracking-wider text-deep-teal">
+                    Payment Method
+                  </label>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <button
+                      type="button"
+                      onClick={() => setPaymentMethod('UPI')}
+                      className={`rounded-xl border p-3.5 text-left text-xs transition-all ${
+                        paymentMethod === 'UPI'
+                          ? 'border-deep-teal bg-baby-blue/50 text-deep-teal font-medium'
+                          : 'border-deep-teal/20 text-soft-charcoal'
+                      }`}
+                    >
+                      Pay via PhonePe / UPI
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPaymentMethod('COD')}
+                      className={`rounded-xl border p-3.5 text-left text-xs transition-all ${
+                        paymentMethod === 'COD'
+                          ? 'border-deep-teal bg-baby-blue/50 text-deep-teal font-medium'
+                          : 'border-deep-teal/20 text-soft-charcoal'
+                      }`}
+                    >
+                      Cash on Delivery (COD)
+                    </button>
+                  </div>
+
+                  {paymentMethod === 'UPI' && (
+                    <div className="rounded-xl border border-baby-blue bg-light-blue/50 p-4 space-y-3 text-center">
+                      <p className="text-xs text-deep-teal font-medium">
+                        Pay ₹{subtotal.toFixed(2)} directly via PhonePe / GPay / UPI
+                      </p>
+                      <div className="mx-auto w-36 h-36 overflow-hidden rounded-xl bg-soft-white p-2 border border-baby-blue">
+                        <img
+                          src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiLink)}`}
+                          alt="UPI Payment QR"
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                      <a
+                        href={upiLink}
+                        className="inline-block rounded-full bg-deep-teal px-5 py-2 text-xs font-medium text-soft-white hover:bg-deep-teal/90"
+                      >
+                        Open PhonePe / UPI App
+                      </a>
+                    </div>
+                  )}
                 </div>
 
                 {error && (
@@ -318,7 +370,11 @@ export default function CheckoutPage() {
                   disabled={placing}
                   className="w-full rounded-full bg-deep-teal px-6 py-3.5 text-sm font-medium tracking-wide text-soft-white transition-all hover:bg-deep-teal/90 disabled:opacity-60"
                 >
-                  {placing ? 'Placing Order...' : 'Place Order (COD)'}
+                  {placing
+                    ? 'Placing Order...'
+                    : paymentMethod === 'UPI'
+                    ? 'I Have Paid & Place Order'
+                    : 'Place Order (COD)'}
                 </button>
               </form>
             </div>
