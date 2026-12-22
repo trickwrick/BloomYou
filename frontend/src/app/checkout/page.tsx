@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { FormEvent, useState } from 'react';
 import Image from 'next/image';
@@ -41,6 +41,7 @@ export default function CheckoutPage() {
   const [address, setAddress] = useState('');
   const [city, setCity] = useState('');
   const [postalCode, setPostalCode] = useState('');
+  const [checkoutStep, setCheckoutStep] = useState<'shipping' | 'payment'>('shipping');
   const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'COD'>('UPI');
   const [placing, setPlacing] = useState(false);
   const [error, setError] = useState('');
@@ -81,6 +82,16 @@ export default function CheckoutPage() {
     } finally {
       setOtpLoading(false);
     }
+  }
+
+  function handleContinueToPayment(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!getCustomerToken()) {
+      setError('Please verify your mobile number with OTP before continuing.');
+      return;
+    }
+    setError('');
+    setCheckoutStep('payment');
   }
 
   async function handlePlaceOrder(e: FormEvent<HTMLFormElement>) {
@@ -228,90 +239,118 @@ export default function CheckoutPage() {
                 )}
               </div>
 
-              {/* Step 2: Shipping & COD */}
-              <form
-                onSubmit={handlePlaceOrder}
-                className="space-y-5 rounded-2xl border border-baby-blue/70 bg-soft-white p-6 sm:p-8"
-              >
-                <h2 className="font-serif text-2xl text-deep-teal">
-                  2. Shipping &amp; Payment
-                </h2>
+              {/* Step 2: Shipping (Step 1) -> Payment (Step 2) */}
+              {checkoutStep === 'shipping' ? (
+                <form
+                  onSubmit={handleContinueToPayment}
+                  className="space-y-5 rounded-2xl border border-baby-blue/70 bg-soft-white p-6 sm:p-8"
+                >
+                  <h2 className="font-serif text-2xl text-deep-teal">
+                    2. Shipping Address
+                  </h2>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label className="block text-xs font-medium uppercase tracking-wider text-deep-teal mb-1.5">
+                        Full Name
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={fullName}
+                        onChange={(e) => setFullName(e.target.value)}
+                        placeholder="Elena Vance"
+                        className="w-full rounded-lg border border-deep-teal/20 px-4 py-2.5 text-sm focus:border-deep-teal focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium uppercase tracking-wider text-deep-teal mb-1.5">
+                        Email (Optional)
+                      </label>
+                      <input
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="elena@example.com"
+                        className="w-full rounded-lg border border-deep-teal/20 px-4 py-2.5 text-sm focus:border-deep-teal focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
                   <div>
                     <label className="block text-xs font-medium uppercase tracking-wider text-deep-teal mb-1.5">
-                      Full Name
+                      Address
                     </label>
                     <input
                       type="text"
                       required
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Elena Vance"
+                      value={address}
+                      onChange={(e) => setAddress(e.target.value)}
+                      placeholder="123 Pastel Lane"
                       className="w-full rounded-lg border border-deep-teal/20 px-4 py-2.5 text-sm focus:border-deep-teal focus:outline-none"
                     />
                   </div>
-                  <div>
-                    <label className="block text-xs font-medium uppercase tracking-wider text-deep-teal mb-1.5">
-                      Email (Optional)
-                    </label>
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="elena@example.com"
-                      className="w-full rounded-lg border border-deep-teal/20 px-4 py-2.5 text-sm focus:border-deep-teal focus:outline-none"
-                    />
-                  </div>
-                </div>
 
-                <div>
-                  <label className="block text-xs font-medium uppercase tracking-wider text-deep-teal mb-1.5">
-                    Address
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={address}
-                    onChange={(e) => setAddress(e.target.value)}
-                    placeholder="123 Pastel Lane"
-                    className="w-full rounded-lg border border-deep-teal/20 px-4 py-2.5 text-sm focus:border-deep-teal focus:outline-none"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <label className="block text-xs font-medium uppercase tracking-wider text-deep-teal mb-1.5">
-                      City
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={city}
-                      onChange={(e) => setCity(e.target.value)}
-                      placeholder="Jaipur"
-                      className="w-full rounded-lg border border-deep-teal/20 px-4 py-2.5 text-sm focus:border-deep-teal focus:outline-none"
-                    />
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label className="block text-xs font-medium uppercase tracking-wider text-deep-teal mb-1.5">
+                        City
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={city}
+                        onChange={(e) => setCity(e.target.value)}
+                        placeholder="Jaipur"
+                        className="w-full rounded-lg border border-deep-teal/20 px-4 py-2.5 text-sm focus:border-deep-teal focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium uppercase tracking-wider text-deep-teal mb-1.5">
+                        Postal Code
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={postalCode}
+                        onChange={(e) => setPostalCode(e.target.value)}
+                        placeholder="302001"
+                        className="w-full rounded-lg border border-deep-teal/20 px-4 py-2.5 text-sm focus:border-deep-teal focus:outline-none"
+                      />
+                    </div>
                   </div>
-                  <div>
-                    <label className="block text-xs font-medium uppercase tracking-wider text-deep-teal mb-1.5">
-                      Postal Code
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={postalCode}
-                      onChange={(e) => setPostalCode(e.target.value)}
-                      placeholder="302001"
-                      className="w-full rounded-lg border border-deep-teal/20 px-4 py-2.5 text-sm focus:border-deep-teal focus:outline-none"
-                    />
-                  </div>
-                </div>
 
-                <div className="space-y-3 pt-1">
-                  <label className="block text-xs font-medium uppercase tracking-wider text-deep-teal">
-                    Payment Method
-                  </label>
+                  {error && (
+                    <p className="rounded-xl bg-red-50 p-3.5 text-xs text-red-700" role="alert">
+                      {error}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    className="w-full rounded-full bg-deep-teal px-6 py-3.5 text-sm font-medium tracking-wide text-soft-white transition-all hover:bg-deep-teal/90"
+                  >
+                    Continue to Payment
+                  </button>
+                </form>
+              ) : (
+                <form
+                  onSubmit={handlePlaceOrder}
+                  className="space-y-5 rounded-2xl border border-baby-blue/70 bg-soft-white p-6 sm:p-8"
+                >
+                  <div className="flex items-center justify-between">
+                    <h2 className="font-serif text-2xl text-deep-teal">
+                      3. Payment
+                    </h2>
+                    <button
+                      type="button"
+                      onClick={() => setCheckoutStep('shipping')}
+                      className="text-xs font-medium text-deep-teal underline underline-offset-4"
+                    >
+                      Edit Address
+                    </button>
+                  </div>
+
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <button
                       type="button"
@@ -357,26 +396,26 @@ export default function CheckoutPage() {
                       </a>
                     </div>
                   )}
-                </div>
 
-                {error && (
-                  <p className="rounded-xl bg-red-50 p-3.5 text-xs text-red-700" role="alert">
-                    {error}
-                  </p>
-                )}
+                  {error && (
+                    <p className="rounded-xl bg-red-50 p-3.5 text-xs text-red-700" role="alert">
+                      {error}
+                    </p>
+                  )}
 
-                <button
-                  type="submit"
-                  disabled={placing}
-                  className="w-full rounded-full bg-deep-teal px-6 py-3.5 text-sm font-medium tracking-wide text-soft-white transition-all hover:bg-deep-teal/90 disabled:opacity-60"
-                >
-                  {placing
-                    ? 'Placing Order...'
-                    : paymentMethod === 'UPI'
-                    ? 'I Have Paid & Place Order'
-                    : 'Place Order (COD)'}
-                </button>
-              </form>
+                  <button
+                    type="submit"
+                    disabled={placing}
+                    className="w-full rounded-full bg-deep-teal px-6 py-3.5 text-sm font-medium tracking-wide text-soft-white transition-all hover:bg-deep-teal/90 disabled:opacity-60"
+                  >
+                    {placing
+                      ? 'Placing Order...'
+                      : paymentMethod === 'UPI'
+                      ? 'I Have Paid & Place Order'
+                      : 'Place Order (COD)'}
+                  </button>
+                </form>
+              )}
             </div>
 
             {/* Right: Order Summary */}
