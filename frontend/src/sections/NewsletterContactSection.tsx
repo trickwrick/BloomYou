@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
+import Link from 'next/link';
 import { Mail } from 'lucide-react';
 import { submitContact } from '@/lib/api';
 import { Reveal } from '@/components/Reveal';
@@ -85,13 +86,13 @@ export function NewsletterContactSection() {
             )}
 
             <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-deep-teal/10">
-              <a
-                href="mailto:hello@bloomyou.example"
+              <Link
+                href="/contact"
                 className="inline-flex items-center gap-2 text-xs sm:text-sm text-deep-teal underline underline-offset-4 transition-opacity hover:opacity-75"
               >
                 <Mail className="h-4 w-4 stroke-[1.5]" />
                 Contact Us Directly
-              </a>
+              </Link>
             </div>
           </div>
         </Reveal>

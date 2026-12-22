@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { label: 'Shop', href: '/shop' },
   { label: 'Collections', href: '/#collections' },
   { label: 'Our Story', href: '/#our-story' },
-  { label: 'Contact', href: '/#newsletter' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export function Navbar() {
