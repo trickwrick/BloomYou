@@ -519,7 +519,7 @@ export default function CheckoutPage() {
                 type="button"
                 disabled={placing}
                 onClick={submitOrder}
-                className="flex-1 rounded-full bg-emerald-600 px-4 py-2.5 text-xs font-medium text-soft-white hover:bg-emerald-700 disabled:opacity-60"
+                className="flex-1 rounded-full bg-red-600 px-4 py-2.5 text-xs font-medium text-soft-white hover:bg-red-700 disabled:opacity-60"
               >
                 {placing ? 'Confirming...' : 'Yes, Confirm'}
               </button>
