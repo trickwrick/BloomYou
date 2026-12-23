@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
+import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -422,12 +423,25 @@ export default function CheckoutPage() {
                     </div>
                   )}
 
-                  <button
+                  <motion.button
                     type="submit"
                     disabled={placing}
-                    className={`w-full rounded-full px-6 py-4 text-sm font-semibold tracking-wide text-soft-white transition-all disabled:opacity-60 ${
+                    animate={
                       paymentMethod === 'UPI'
-                        ? 'animate-pulse bg-red-600 hover:bg-red-700 shadow-lg ring-4 ring-red-100'
+                        ? {
+                            scale: [1, 1.025, 1],
+                            boxShadow: [
+                              '0 0 0 0 rgba(220, 38, 38, 0.55)',
+                              '0 0 0 12px rgba(220, 38, 38, 0)',
+                              '0 0 0 0 rgba(220, 38, 38, 0)',
+                            ],
+                          }
+                        : undefined
+                    }
+                    transition={{ duration: 1.2, repeat: Infinity }}
+                    className={`w-full rounded-full px-6 py-4 text-sm font-semibold tracking-wide text-soft-white transition-colors disabled:opacity-60 ${
+                      paymentMethod === 'UPI'
+                        ? 'bg-red-600 hover:bg-red-700 shadow-lg'
                         : 'bg-deep-teal hover:bg-deep-teal/90'
                     }`}
                   >
@@ -436,7 +450,7 @@ export default function CheckoutPage() {
                       : paymentMethod === 'UPI'
                       ? 'I Have Paid & Place Order'
                       : 'Place Order (COD)'}
-                  </button>
+                  </motion.button>
                 </form>
               )}
             </div>
