@@ -427,7 +427,7 @@ export default function CheckoutPage() {
                     disabled={placing}
                     className={`w-full rounded-full px-6 py-4 text-sm font-semibold tracking-wide text-soft-white transition-all disabled:opacity-60 ${
                       paymentMethod === 'UPI'
-                        ? 'bg-red-600 hover:bg-red-700 shadow-lg ring-4 ring-red-100'
+                        ? 'animate-pulse bg-red-600 hover:bg-red-700 shadow-lg ring-4 ring-red-100'
                         : 'bg-deep-teal hover:bg-deep-teal/90'
                     }`}
                   >
