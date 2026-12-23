@@ -18,13 +18,13 @@ const NAV_LINKS = [
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { cartCount, wishlist, openCart } = useStore();
-  const isClient = useSyncExternalStore(
+  const mounted = useSyncExternalStore(
     () => () => {},
     () => true,
     () => false
   );
-  const safeWishlistCount = isClient ? wishlist.length : 0;
-  const safeCartCount = isClient ? cartCount : 0;
+  const safeWishlistCount = mounted ? wishlist.length : 0;
+  const safeCartCount = mounted ? cartCount : 0;
 
   return (
     <header className="sticky top-0 z-50 w-full bg-soft-white/90 backdrop-blur-md border-b border-baby-blue/60">
