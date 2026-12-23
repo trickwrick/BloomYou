@@ -41,7 +41,7 @@ async function adminFetch<T>(
     if (res.status === 401 && typeof window !== 'undefined') {
       clearAdminToken();
       if (!window.location.pathname.startsWith('/admin/login')) {
-        window.location.replace('/admin/login');
+        window.location.href = '/admin/login';
       }
     }
     throw new Error(json.message || `Request failed (${res.status})`);

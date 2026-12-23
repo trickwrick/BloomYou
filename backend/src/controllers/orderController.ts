@@ -17,8 +17,16 @@ export async function createOrder(
       throw new AppError('Authentication required.', 401);
     }
 
-    const { shippingAddress, items, paymentMethod = 'COD' } = req.body as {
+    const {
+      shippingAddress,
+      items,
+      paymentMethod = 'COD',
+      couponCode,
+      discountAmount = 0,
+    } = req.body as {
       paymentMethod?: 'COD' | 'UPI';
+      couponCode?: string;
+      discountAmount?: number;
       shippingAddress?: {
         fullName?: string;
         email?: string;
@@ -51,10 +59,13 @@ export async function createOrder(
       throw new AppError('Your bag is empty.', 400);
     }
 
-    const subtotal = items.reduce(
+    const itemsSubtotal = items.reduce(
       (sum, item) => sum + Number(item.price || 0) * Number(item.quantity || 1),
       0
     );
+    const shippingCharge = itemsSubtotal < 1000 ? 70 : 0;
+    const safeDiscount = Math.max(0, Number(discountAmount || 0));
+    const finalTotal = Math.max(0, itemsSubtotal + shippingCharge - safeDiscount);
 
     const orderNumber = `BY-${Date.now().toString().slice(-6)}`;
 
@@ -64,7 +75,10 @@ export async function createOrder(
       phone: customer.phone,
       shippingAddress,
       items,
-      subtotal,
+      subtotal: finalTotal,
+      shippingCharge,
+      discountAmount: safeDiscount,
+      couponCode: couponCode?.trim().toUpperCase() || undefined,
       paymentMethod: paymentMethod === 'UPI' ? 'UPI' : 'COD',
       status: 'Pending',
     });

@@ -11,6 +11,12 @@ import {
   updateAdminOrderStatus,
 } from '../controllers/orderController';
 import {
+  createAdminCoupon,
+  deleteAdminCoupon,
+  getAdminCoupons,
+  updateAdminCoupon,
+} from '../controllers/couponController';
+import {
   createAdminCategory,
   deleteAdminCategory,
   getAdminCategories,
@@ -36,5 +42,10 @@ router.delete('/categories/:id', deleteAdminCategory);
 
 router.get('/orders', getAdminOrders);
 router.put('/orders/:id/status', updateAdminOrderStatus);
+
+router.get('/coupons', getAdminCoupons);
+router.post('/coupons', createAdminCoupon);
+router.put('/coupons/:id', updateAdminCoupon);
+router.delete('/coupons/:id', deleteAdminCoupon);
 
 export default router;

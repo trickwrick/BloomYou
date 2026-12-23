@@ -83,8 +83,24 @@ export interface OrderRecord {
   }>;
 }
 
+export async function validateCouponApi(code: string, subtotal: number) {
+  const res = await fetch(`${API_BASE_URL}/api/coupons/validate`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code, subtotal }),
+  });
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.message || 'Invalid coupon.');
+  return json as {
+    success: boolean;
+    data: { code: string; discountAmount: number; minOrderAmount: number };
+  };
+}
+
 export async function createOrderApi(payload: {
   paymentMethod?: 'COD' | 'UPI';
+  couponCode?: string;
+  discountAmount?: number;
   shippingAddress: {
     fullName: string;
     email?: string;

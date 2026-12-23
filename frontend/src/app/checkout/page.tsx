@@ -16,6 +16,7 @@ import {
   getCustomerUser,
   sendOtpApi,
   setCustomerSession,
+  validateCouponApi,
   verifyOtpApi,
 } from '@/lib/customerApi';
 
@@ -49,17 +50,45 @@ export default function CheckoutPage() {
   const [postalCode, setPostalCode] = useState('');
   const [checkoutStep, setCheckoutStep] = useState<'shipping' | 'payment'>('shipping');
   const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'COD'>('UPI');
+  const [couponInput, setCouponInput] = useState('');
+  const [appliedCoupon, setAppliedCoupon] = useState<{
+    code: string;
+    discountAmount: number;
+  } | null>(null);
+  const [couponError, setCouponError] = useState('');
+  const [couponLoading, setCouponLoading] = useState(false);
   const [confirmUpiModal, setConfirmUpiModal] = useState(false);
   const [placing, setPlacing] = useState(false);
   const [error, setError] = useState('');
 
-  const subtotal = cart.reduce(
+  const itemsSubtotal = cart.reduce(
     (sum, item) => sum + parseDemoPrice(item.pricePlaceholder) * item.quantity,
     0
   );
+  const shippingCharge = itemsSubtotal > 0 && itemsSubtotal < 1000 ? 70 : 0;
+  const discountAmount = appliedCoupon ? appliedCoupon.discountAmount : 0;
+  const totalPayable = Math.max(0, itemsSubtotal + shippingCharge - discountAmount);
 
   const upiId = process.env.NEXT_PUBLIC_UPI_ID || '8118890351-3@ybl';
-  const upiLink = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent('BloomYou')}&am=${subtotal.toFixed(2)}&cu=INR`;
+  const upiLink = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent('BloomYou')}&am=${totalPayable.toFixed(2)}&cu=INR`;
+
+  async function handleApplyCoupon() {
+    if (!couponInput.trim()) return;
+    setCouponLoading(true);
+    setCouponError('');
+    try {
+      const res = await validateCouponApi(couponInput.trim(), itemsSubtotal);
+      setAppliedCoupon({
+        code: res.data.code,
+        discountAmount: res.data.discountAmount,
+      });
+    } catch (err) {
+      setAppliedCoupon(null);
+      setCouponError(err instanceof Error ? err.message : 'Invalid coupon.');
+    } finally {
+      setCouponLoading(false);
+    }
+  }
 
   async function handleSendOtp() {
     setOtpLoading(true);
@@ -113,6 +142,8 @@ export default function CheckoutPage() {
     try {
       await createOrderApi({
         paymentMethod,
+        couponCode: appliedCoupon?.code,
+        discountAmount,
         shippingAddress: {
           fullName: fullName.trim(),
           email: email.trim() || undefined,
@@ -399,7 +430,7 @@ export default function CheckoutPage() {
                   {paymentMethod === 'UPI' && (
                     <div className="rounded-xl border border-baby-blue bg-light-blue/50 p-4 space-y-3 text-center">
                       <p className="text-xs text-deep-teal font-medium">
-                        Pay ₹{subtotal.toFixed(2)} directly via PhonePe / GPay / UPI
+                        Pay ₹{totalPayable.toFixed(2)} directly via PhonePe / GPay / UPI
                       </p>
                       <div className="mx-auto w-36 h-36 overflow-hidden rounded-xl bg-soft-white p-2 border border-baby-blue">
                         <img
@@ -497,14 +528,53 @@ export default function CheckoutPage() {
                 ))}
               </ul>
 
+              {/* Coupon Input */}
+              <div className="border-t border-baby-blue/70 pt-4 space-y-2">
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={couponInput}
+                    onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                    placeholder="Coupon code (e.g. BLOOM100)"
+                    className="flex-1 rounded-full border border-deep-teal/20 bg-soft-white px-4 py-2 text-xs uppercase focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    disabled={couponLoading}
+                    onClick={handleApplyCoupon}
+                    className="rounded-full bg-deep-teal px-4 py-2 text-xs font-medium text-soft-white hover:bg-deep-teal/90 disabled:opacity-60"
+                  >
+                    {couponLoading ? '...' : 'Apply'}
+                  </button>
+                </div>
+                {couponError && (
+                  <p className="text-xs text-red-600">{couponError}</p>
+                )}
+                {appliedCoupon && (
+                  <p className="text-xs text-emerald-700 font-medium">
+                    Coupon {appliedCoupon.code} applied (-₹{appliedCoupon.discountAmount})
+                  </p>
+                )}
+              </div>
+
               <div className="border-t border-baby-blue/70 pt-4 space-y-2 text-sm">
                 <div className="flex justify-between text-soft-charcoal/80">
-                  <span>Shipping</span>
-                  <span>Complimentary</span>
+                  <span>Subtotal</span>
+                  <span>₹{itemsSubtotal.toFixed(2)}</span>
                 </div>
-                <div className="flex justify-between font-serif text-xl text-deep-teal pt-2">
-                  <span>Total</span>
-                  <span>₹{subtotal.toFixed(2)}</span>
+                <div className="flex justify-between text-soft-charcoal/80">
+                  <span>Shipping {itemsSubtotal < 1000 ? '(Under ₹1000)' : '(Free ≥ ₹1000)'}</span>
+                  <span>{shippingCharge === 0 ? 'FREE' : `₹${shippingCharge.toFixed(2)}`}</span>
+                </div>
+                {discountAmount > 0 && (
+                  <div className="flex justify-between text-emerald-700">
+                    <span>Discount ({appliedCoupon?.code})</span>
+                    <span>-₹{discountAmount.toFixed(2)}</span>
+                  </div>
+                )}
+                <div className="flex justify-between font-serif text-xl text-deep-teal pt-2 border-t border-baby-blue/50">
+                  <span>Total Payable</span>
+                  <span>₹{totalPayable.toFixed(2)}</span>
                 </div>
               </div>
 
@@ -528,7 +598,7 @@ export default function CheckoutPage() {
             </h3>
             <p className="text-sm text-soft-charcoal/80">
               Are you sure you have completed the UPI payment of{' '}
-              <strong>₹{subtotal.toFixed(2)}</strong>?
+              <strong>₹{totalPayable.toFixed(2)}</strong>?
             </p>
             <div className="flex gap-3 pt-2">
               <button

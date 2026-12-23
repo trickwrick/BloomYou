@@ -11,6 +11,7 @@ import {
   Menu,
   Package,
   ShoppingCart,
+  Tag,
   X,
 } from 'lucide-react';
 import {
@@ -23,6 +24,7 @@ const NAV_ITEMS = [
   { label: 'Dashboard', href: '/admin', icon: LayoutDashboard },
   { label: 'Products', href: '/admin/products', icon: Package },
   { label: 'Orders', href: '/admin/orders', icon: ShoppingCart },
+  { label: 'Coupons', href: '/admin/coupons', icon: Tag },
   { label: 'Categories', href: '/admin/categories', icon: FolderTree },
 ];
 

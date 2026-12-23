@@ -24,6 +24,9 @@ export interface IOrder extends Document {
   };
   items: IOrderItem[];
   subtotal: number;
+  shippingCharge: number;
+  discountAmount: number;
+  couponCode?: string;
   paymentMethod: 'COD' | 'UPI';
   status: 'Pending' | 'Confirmed' | 'Shipped' | 'Delivered' | 'Cancelled';
   createdAt: Date;
@@ -72,6 +75,21 @@ const OrderSchema = new Schema<IOrder>(
       type: Number,
       required: true,
       min: 0,
+    },
+    shippingCharge: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    discountAmount: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    couponCode: {
+      type: String,
+      trim: true,
+      uppercase: true,
     },
     paymentMethod: {
       type: String,
