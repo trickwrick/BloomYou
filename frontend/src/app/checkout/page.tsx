@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent, useState, useSyncExternalStore } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -27,6 +27,12 @@ function parseDemoPrice(priceStr: string): number {
 export default function CheckoutPage() {
   const router = useRouter();
   const { cart, clearCart } = useStore();
+  const isClient = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
+  const safeCart = isClient ? cart : [];
 
   const [customerPhone, setCustomerPhone] = useState<string | null>(
     () => getCustomerUser()?.phone || null
@@ -169,7 +175,7 @@ export default function CheckoutPage() {
           </h1>
         </div>
 
-        {cart.length === 0 ? (
+        {safeCart.length === 0 ? (
           <div className="rounded-2xl border border-baby-blue bg-warm-ivory/50 p-12 text-center space-y-4">
             <p className="font-serif text-2xl text-deep-teal">
               Your bag is empty
