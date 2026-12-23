@@ -415,10 +415,10 @@ export default function CheckoutPage() {
 
                   {paymentMethod === 'UPI' && (
                     <div className="flex flex-col items-center gap-1 pt-2 text-center">
-                      <p className="text-xs font-medium text-emerald-700">
+                      <p className="text-xs font-medium text-red-600">
                         After completing payment, tap below to confirm
                       </p>
-                      <ArrowDown className="h-5 w-5 animate-bounce text-emerald-600" />
+                      <ArrowDown className="h-5 w-5 animate-bounce text-red-600" />
                     </div>
                   )}
 
@@ -427,7 +427,7 @@ export default function CheckoutPage() {
                     disabled={placing}
                     className={`w-full rounded-full px-6 py-4 text-sm font-semibold tracking-wide text-soft-white transition-all disabled:opacity-60 ${
                       paymentMethod === 'UPI'
-                        ? 'bg-emerald-600 hover:bg-emerald-700 shadow-lg ring-4 ring-emerald-100'
+                        ? 'bg-red-600 hover:bg-red-700 shadow-lg ring-4 ring-red-100'
                         : 'bg-deep-teal hover:bg-deep-teal/90'
                     }`}
                   >
