@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@theme inline {
+@theme {
   --color-baby-blue: #DCECF5;
   --color-light-blue: #EAF4F8;
   --color-soft-white: #FFFFFF;
