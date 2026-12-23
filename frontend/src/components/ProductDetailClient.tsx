@@ -50,8 +50,8 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
 
   const images = product.gallery && product.gallery.length > 0 ? product.gallery : [product.image];
   const [selectedImage, setSelectedImage] = useState(images[0]);
-  const [selectedSize, setSelectedSize] = useState(sizeOptions[0]);
-  const [selectedWrap, setSelectedWrap] = useState(WRAP_OPTIONS[0]);
+  const selectedSize = sizeOptions[0];
+  const selectedWrap = WRAP_OPTIONS[0];
   const [addGiftNote, setAddGiftNote] = useState(false);
   const [giftNote, setGiftNote] = useState('');
   const [quantity, setQuantity] = useState(1);

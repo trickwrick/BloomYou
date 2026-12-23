@@ -32,7 +32,10 @@ export function RichTextEditor({ value, onChange }: RichTextEditorProps) {
   const rawId = useId();
   const editorId = `ckeditor-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const onChangeRef = useRef(onChange);
-  onChangeRef.current = onChange;
+
+  useEffect(() => {
+    onChangeRef.current = onChange;
+  }, [onChange]);
 
   useEffect(() => {
     let mounted = true;
