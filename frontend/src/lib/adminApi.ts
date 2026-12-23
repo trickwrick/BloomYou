@@ -38,8 +38,11 @@ async function adminFetch<T>(
 
   const json = await res.json().catch(() => ({}));
   if (!res.ok) {
-    if (res.status === 401) {
+    if (res.status === 401 && typeof window !== 'undefined') {
       clearAdminToken();
+      if (!window.location.pathname.startsWith('/admin/login')) {
+        window.location.href = '/admin/login';
+      }
     }
     throw new Error(json.message || `Request failed (${res.status})`);
   }
