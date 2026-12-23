@@ -64,6 +64,42 @@ export function AdminProductForm({ initialProduct }: AdminProductFormProps) {
   const [uploadingSlot, setUploadingSlot] = useState<string | null>(null);
   const [formError, setFormError] = useState('');
 
+  async function compressImageToDataUrl(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Failed to read file.'));
+      reader.onload = () => {
+        const img = document.createElement('img');
+        img.onerror = () => reject(new Error('Invalid image file.'));
+        img.onload = () => {
+          const maxDim = 1000;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            resolve(String(reader.result));
+            return;
+          }
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.src = String(reader.result);
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   async function handleSlotUpload(
     e: ChangeEvent<HTMLInputElement>,
     slot: 'main' | 0 | 1 | 2
@@ -73,12 +109,7 @@ export function AdminProductForm({ initialProduct }: AdminProductFormProps) {
     setUploadingSlot(String(slot));
     setFormError('');
     try {
-      const dataUrl = await new Promise<string>((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result));
-        reader.onerror = () => reject(new Error('Failed to read file.'));
-        reader.readAsDataURL(file);
-      });
+      const dataUrl = await compressImageToDataUrl(file);
       const res = await uploadAdminImageApi(file.name, dataUrl);
       if (slot === 'main') {
         setMainImage(res.data.url);
