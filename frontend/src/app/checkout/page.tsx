@@ -43,6 +43,7 @@ export default function CheckoutPage() {
   const [postalCode, setPostalCode] = useState('');
   const [checkoutStep, setCheckoutStep] = useState<'shipping' | 'payment'>('shipping');
   const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'COD'>('UPI');
+  const [confirmUpiModal, setConfirmUpiModal] = useState(false);
   const [placing, setPlacing] = useState(false);
   const [error, setError] = useState('');
 
@@ -94,8 +95,7 @@ export default function CheckoutPage() {
     setCheckoutStep('payment');
   }
 
-  async function handlePlaceOrder(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  async function submitOrder() {
     if (!getCustomerToken()) {
       setError('Please verify your mobile number with OTP before placing the order.');
       return;
@@ -132,7 +132,17 @@ export default function CheckoutPage() {
       setError(err instanceof Error ? err.message : 'Unable to place order.');
     } finally {
       setPlacing(false);
+      setConfirmUpiModal(false);
     }
+  }
+
+  async function handlePlaceOrder(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (paymentMethod === 'UPI') {
+      setConfirmUpiModal(true);
+      return;
+    }
+    await submitOrder();
   }
 
   return (
@@ -485,6 +495,38 @@ export default function CheckoutPage() {
       </main>
 
       <Footer />
+
+      {/* UPI Payment Confirmation Popup */}
+      {confirmUpiModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-deep-teal/45 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-sm rounded-2xl bg-soft-white p-6 shadow-2xl space-y-4 text-center">
+            <h3 className="font-serif text-2xl text-deep-teal">
+              Confirm Your Payment
+            </h3>
+            <p className="text-sm text-soft-charcoal/80">
+              Are you sure you have completed the UPI payment of{' '}
+              <strong>₹{subtotal.toFixed(2)}</strong>?
+            </p>
+            <div className="flex gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setConfirmUpiModal(false)}
+                className="flex-1 rounded-full border border-deep-teal/25 px-4 py-2.5 text-xs font-medium text-deep-teal hover:bg-light-blue"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={placing}
+                onClick={submitOrder}
+                className="flex-1 rounded-full bg-emerald-600 px-4 py-2.5 text-xs font-medium text-soft-white hover:bg-emerald-700 disabled:opacity-60"
+              >
+                {placing ? 'Confirming...' : 'Yes, Confirm'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
