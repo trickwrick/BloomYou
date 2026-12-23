@@ -210,24 +210,32 @@ export async function uploadAdminImage(
       throw new AppError('Image size must be 5MB or less.', 400);
     }
 
-    const uploadDir = path.resolve(process.cwd(), 'uploads');
-    fs.mkdirSync(uploadDir, { recursive: true });
+    try {
+      const uploadDir = path.resolve(process.cwd(), 'uploads');
+      fs.mkdirSync(uploadDir, { recursive: true });
 
-    const safeBase = path
-      .basename(filename, path.extname(filename))
-      .replace(/[^a-zA-Z0-9_-]/g, '-')
-      .slice(0, 40);
-    const outName = `${safeBase || 'candle'}-${Date.now()}.${ext}`;
-    fs.writeFileSync(path.join(uploadDir, outName), buffer);
+      const safeBase = path
+        .basename(filename, path.extname(filename))
+        .replace(/[^a-zA-Z0-9_-]/g, '-')
+        .slice(0, 40);
+      const outName = `${safeBase || 'candle'}-${Date.now()}.${ext}`;
+      fs.writeFileSync(path.join(uploadDir, outName), buffer);
 
-    const protocol = req.protocol;
-    const host = req.get('host');
-    const url = host ? `${protocol}://${host}/uploads/${outName}` : `/uploads/${outName}`;
+      const protocol = req.protocol;
+      const host = req.get('host');
+      const url = host ? `${protocol}://${host}/uploads/${outName}` : `/uploads/${outName}`;
 
-    res.status(201).json({
-      success: true,
-      data: { url },
-    });
+      res.status(201).json({
+        success: true,
+        data: { url },
+      });
+    } catch {
+      // Serverless/read-only filesystem fallback (e.g., Vercel)
+      res.status(201).json({
+        success: true,
+        data: { url: dataUrl },
+      });
+    }
   } catch (error) {
     next(error);
   }
