@@ -3,6 +3,32 @@ import { connectDB } from '../config/db';
 import { Coupon } from '../models/Coupon';
 import { AppError } from '../middleware/errorHandler';
 
+export async function getPublicCoupons(
+  _req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
+  try {
+    await connectDB();
+    const count = await Coupon.countDocuments({});
+    if (count === 0) {
+      await Coupon.create({
+        code: 'BLOOM100',
+        discountAmount: 100,
+        minOrderAmount: 2500,
+        active: true,
+      });
+    }
+    const coupons = await Coupon.find({ active: true })
+      .sort({ minOrderAmount: 1 })
+      .select('code discountAmount minOrderAmount')
+      .lean();
+    res.status(200).json({ success: true, data: coupons });
+  } catch (error) {
+    next(error);
+  }
+}
+
 export async function validateCoupon(
   req: Request<unknown, unknown, { code?: string; subtotal?: number }>,
   res: Response,

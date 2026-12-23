@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useState, useSyncExternalStore } from 'react';
+import { FormEvent, useEffect, useState, useSyncExternalStore } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -12,6 +12,7 @@ import { Footer } from '@/sections/Footer';
 import { useStore } from '@/context/StoreContext';
 import {
   createOrderApi,
+  fetchAvailableCouponsApi,
   getCustomerToken,
   getCustomerUser,
   sendOtpApi,
@@ -57,6 +58,13 @@ export default function CheckoutPage() {
   } | null>(null);
   const [couponError, setCouponError] = useState('');
   const [couponLoading, setCouponLoading] = useState(false);
+  const [availableCoupons, setAvailableCoupons] = useState<
+    Array<{ code: string; discountAmount: number; minOrderAmount: number }>
+  >([]);
+
+  useEffect(() => {
+    fetchAvailableCouponsApi().then(setAvailableCoupons).catch(() => {});
+  }, []);
   const [confirmUpiModal, setConfirmUpiModal] = useState(false);
   const [placing, setPlacing] = useState(false);
   const [error, setError] = useState('');
@@ -554,6 +562,38 @@ export default function CheckoutPage() {
                   <p className="text-xs text-emerald-700 font-medium">
                     Coupon {appliedCoupon.code} applied (-₹{appliedCoupon.discountAmount})
                   </p>
+                )}
+
+                {availableCoupons.length > 0 && (
+                  <div className="pt-2 space-y-1.5">
+                    <p className="text-[11px] font-medium uppercase tracking-wider text-muted-grey">
+                      Available Coupons
+                    </p>
+                    <div className="space-y-1.5">
+                      {availableCoupons.map((c) => (
+                        <div
+                          key={c.code}
+                          className="flex items-center justify-between rounded-xl border border-baby-blue bg-soft-white px-3 py-2 text-xs"
+                        >
+                          <div>
+                            <span className="font-semibold text-deep-teal">
+                              {c.code}
+                            </span>
+                            <span className="ml-2 text-muted-grey">
+                              ₹{c.discountAmount} off on ₹{c.minOrderAmount}+
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setCouponInput(c.code)}
+                            className="font-medium text-deep-teal underline underline-offset-2 hover:opacity-75"
+                          >
+                            Use
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 )}
               </div>
 

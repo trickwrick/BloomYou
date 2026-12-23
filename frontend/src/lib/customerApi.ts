@@ -83,6 +83,17 @@ export interface OrderRecord {
   }>;
 }
 
+export async function fetchAvailableCouponsApi() {
+  const res = await fetch(`${API_BASE_URL}/api/coupons`);
+  const json = await res.json();
+  if (!res.ok) return [];
+  return (json.data || []) as Array<{
+    code: string;
+    discountAmount: number;
+    minOrderAmount: number;
+  }>;
+}
+
 export async function validateCouponApi(code: string, subtotal: number) {
   const res = await fetch(`${API_BASE_URL}/api/coupons/validate`, {
     method: 'POST',
