@@ -225,42 +225,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
             </div>
           </div>
 
-          {/* Variant Selectors */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label className="block text-xs font-medium tracking-wider uppercase text-deep-teal mb-1.5">
-                Size
-              </label>
-              <select
-                value={selectedSize}
-                onChange={(e) => setSelectedSize(e.target.value)}
-                className="w-full rounded-lg border border-deep-teal/20 bg-soft-white px-3.5 py-2.5 text-sm text-soft-charcoal focus:border-deep-teal focus:outline-none"
-              >
-                {sizeOptions.map((opt) => (
-                  <option key={opt} value={opt}>
-                    {opt}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium tracking-wider uppercase text-deep-teal mb-1.5">
-                Gift Packaging
-              </label>
-              <select
-                value={selectedWrap}
-                onChange={(e) => setSelectedWrap(e.target.value)}
-                className="w-full rounded-lg border border-deep-teal/20 bg-soft-white px-3.5 py-2.5 text-sm text-soft-charcoal focus:border-deep-teal focus:outline-none"
-              >
-                {WRAP_OPTIONS.map((opt) => (
-                  <option key={opt} value={opt}>
-                    {opt}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
+          {/* Variant Selectors removed per client request */}
 
           {/* Optional Personalization */}
           <div className="rounded-xl border border-baby-blue bg-warm-ivory/60 p-4 space-y-3">
