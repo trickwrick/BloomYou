@@ -22,6 +22,10 @@ export const metadata: Metadata = {
   title: 'BloomYou — Candles & Home Fragrance',
   description:
     'Thoughtfully crafted candles that bring warmth, beauty, and a little magic into your everyday spaces.',
+  icons: {
+    icon: '/logo/bloomyou-logo.jpg',
+    apple: '/logo/bloomyou-logo.jpg',
+  },
 };
 
 export default function RootLayout({
