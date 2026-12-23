@@ -58,7 +58,7 @@ export default function CheckoutPage() {
     0
   );
 
-  const upiId = process.env.NEXT_PUBLIC_UPI_ID || 'bloomyou@upi';
+  const upiId = process.env.NEXT_PUBLIC_UPI_ID || '8118890351-3@ybl';
   const upiLink = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent('BloomYou')}&am=${subtotal.toFixed(2)}&cu=INR`;
 
   async function handleSendOtp() {
