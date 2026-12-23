@@ -133,31 +133,46 @@ export default function AdminCouponsPage() {
             Create Coupon
           </h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <input
-              required
-              value={code}
-              onChange={(e) => setCode(e.target.value.toUpperCase())}
-              placeholder="Code (e.g. BLOOM100)"
-              className="rounded-xl border border-deep-teal/20 px-4 py-2.5 text-sm uppercase focus:outline-none"
-            />
-            <input
-              type="number"
-              required
-              min="1"
-              value={discountAmount}
-              onChange={(e) => setDiscountAmount(e.target.value)}
-              placeholder="Discount (₹)"
-              className="rounded-xl border border-deep-teal/20 px-4 py-2.5 text-sm focus:outline-none"
-            />
-            <input
-              type="number"
-              required
-              min="0"
-              value={minOrderAmount}
-              onChange={(e) => setMinOrderAmount(e.target.value)}
-              placeholder="Min Order (₹)"
-              className="rounded-xl border border-deep-teal/20 px-4 py-2.5 text-sm focus:outline-none"
-            />
+            <div>
+              <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
+                Coupon Code *
+              </label>
+              <input
+                required
+                value={code}
+                onChange={(e) => setCode(e.target.value.toUpperCase())}
+                placeholder="Code (e.g. BLOOM100)"
+                className="w-full rounded-xl border border-deep-teal/20 px-4 py-2.5 text-sm uppercase focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
+                Discount Amount (₹) *
+              </label>
+              <input
+                type="number"
+                required
+                min="1"
+                value={discountAmount}
+                onChange={(e) => setDiscountAmount(e.target.value)}
+                placeholder="Discount (₹)"
+                className="w-full rounded-xl border border-deep-teal/20 px-4 py-2.5 text-sm focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium uppercase text-deep-teal mb-1">
+                Min Order Price (₹) *
+              </label>
+              <input
+                type="number"
+                required
+                min="0"
+                value={minOrderAmount}
+                onChange={(e) => setMinOrderAmount(e.target.value)}
+                placeholder="Min Order (₹)"
+                className="w-full rounded-xl border border-deep-teal/20 px-4 py-2.5 text-sm focus:outline-none"
+              />
+            </div>
           </div>
           <button
             type="submit"
