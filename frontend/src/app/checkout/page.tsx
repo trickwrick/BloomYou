@@ -4,7 +4,7 @@ import { FormEvent, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, CheckCircle2, ShieldCheck, Smartphone } from 'lucide-react';
+import { ArrowDown, ArrowLeft, CheckCircle2, ShieldCheck, Smartphone } from 'lucide-react';
 import { AnnouncementBar } from '@/sections/AnnouncementBar';
 import { Navbar } from '@/sections/Navbar';
 import { Footer } from '@/sections/Footer';
@@ -403,10 +403,23 @@ export default function CheckoutPage() {
                     </p>
                   )}
 
+                  {paymentMethod === 'UPI' && (
+                    <div className="flex flex-col items-center gap-1 pt-2 text-center">
+                      <p className="text-xs font-medium text-emerald-700">
+                        After completing payment, tap below to confirm
+                      </p>
+                      <ArrowDown className="h-5 w-5 animate-bounce text-emerald-600" />
+                    </div>
+                  )}
+
                   <button
                     type="submit"
                     disabled={placing}
-                    className="w-full rounded-full bg-deep-teal px-6 py-3.5 text-sm font-medium tracking-wide text-soft-white transition-all hover:bg-deep-teal/90 disabled:opacity-60"
+                    className={`w-full rounded-full px-6 py-4 text-sm font-semibold tracking-wide text-soft-white transition-all disabled:opacity-60 ${
+                      paymentMethod === 'UPI'
+                        ? 'bg-emerald-600 hover:bg-emerald-700 shadow-lg ring-4 ring-emerald-100'
+                        : 'bg-deep-teal hover:bg-deep-teal/90'
+                    }`}
                   >
                     {placing
                       ? 'Placing Order...'
