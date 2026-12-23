@@ -186,7 +186,20 @@ export function AdminProductForm({ initialProduct }: AdminProductFormProps) {
               <input
                 required
                 value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                onChange={(e) => {
+                  const nextName = e.target.value;
+                  setForm((prev) => ({
+                    ...prev,
+                    name: nextName,
+                    slug: !isEdit
+                      ? nextName
+                          .trim()
+                          .toLowerCase()
+                          .replace(/[^a-z0-9]+/g, '-')
+                          .replace(/(^-|-$)/g, '')
+                      : prev.slug,
+                  }));
+                }}
                 placeholder="e.g. Cloud & White Linen"
                 className="w-full rounded-lg border border-deep-teal/20 px-3.5 py-2.5 focus:border-deep-teal focus:outline-none"
               />
