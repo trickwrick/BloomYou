@@ -47,7 +47,6 @@ export function RichTextEditor({ value, onChange }: RichTextEditorProps) {
       const instance = window.CKEDITOR.replace(editorId, {
         height: 220,
         versionCheck: false,
-        removePlugins: 'exportpdf',
       });
 
       instance.on('change', () => {
